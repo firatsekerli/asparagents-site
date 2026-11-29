@@ -11,7 +11,7 @@ Static site for asparagents.com (English-speaking studio of Fırat Şekerli). No
   only numbers Firat gave).
 - Articles: `content/articles/` (see its README); older WordPress posts in `content/legacy/`. Posts keep their old
   URLs (`/<slug>/`).
-- The WooCommerce shop (plugins, one-time support, cart, checkout, accounts, licences) is WordPress on
+- The WooCommerce shop (one-time support, cart, checkout, accounts) is WordPress on
   `shop.asparagents.com`. `public/_redirects` and `functions/_middleware.js` send old shop, product, wp-admin,
   wp-json and download links there.
 - Contact form: `functions/api/form.js` (Resend; Cloudflare variables RESEND_API_KEY and FORM_FROM).

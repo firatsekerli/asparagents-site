@@ -72,13 +72,15 @@ export const pendingPrices = () => plans.filter((p) => p.usd == null).map((p) =>
 
 // Local currency (Firat 22.11.2026: "447 dollars becomes 447 euro"): the same number in the visitor's currency for
 // the main markets, swapped at the edge by functions/_middleware.js. Amounts it may swap are wrapped in
-// <span class="m">. Every plan on this page is swapped, One-Time WordPress Support included (Firat 22.11.2026); the
-// plugin price on /plugins/ stays in US dollars. South Africa stays in US dollars (Firat 22.11.2026).
+// <span class="m">. Every plan on this page is swapped, One-Time WordPress Support included (Firat 22.11.2026). South Africa stays in US dollars (Firat 22.11.2026).
 export const m = (n) => `<span class="m">$${n.toLocaleString('en-GB')}</span>`;
-export const wrapMoney = (html) => html.replace(/\$([0-9][0-9,]*)/g, (_, n) => `<span class="m">$${n}</span>`);
-const money = (n) => (n == null ? null : m(n));
+// Monthly amounts: in the UK they stay in US dollars (UK monthly services are charged in USD), in the euro countries
+// they become euros (functions/_middleware.js).
+export const mo = (n) => `<span class="m mo">$${n.toLocaleString('en-GB')}</span>`;
+export const wrapMoney = (html, monthly = false) => html.replace(/\$([0-9][0-9,]*)/g, (_, n) => `<span class="m${monthly ? ' mo' : ''}">$${n}</span>`);
+const money = (n, monthly) => (n == null ? null : monthly ? mo(n) : m(n));
 const priceLine = (p) => {
-  const parts = [money(p.usd)].filter(Boolean);
+  const parts = [money(p.usd, p.monthly)].filter(Boolean);
   if (!parts.length) return '<p class="price-num ask">Price on request</p>';
   return `<p class="price-num">${parts.join(' <small>/</small> ')}${p.monthly ? ' <small>a month</small>' : ''}</p>`;
 };
@@ -96,7 +98,7 @@ export const priceCard = (p) => `<div class="price-card${p.featured ? ' featured
   ${p.featured ? `<span class="price-badge">${p.featured}</span>` : ''}<h3>${p.name}</h3><p class="price-sub">${p.sub}</p>
   ${priceLine(p)}
   ${checklist(p.items)}
-  ${p.note ? `<p class="price-note">${wrapMoney(p.note)}</p>` : ''}
+  ${p.note ? `<p class="price-note">${wrapMoney(p.note, p.monthly)}</p>` : ''}
   ${buttons([p.cta[1], p.cta[0]])}
 </div>`;
 

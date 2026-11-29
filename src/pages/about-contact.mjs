@@ -34,7 +34,7 @@ ${section({
   body: cards([
     { icon: 'ai', title: 'Tools for Your Industry', text: 'Quote, booking, estimate, document and repair tools built around how your business works, inside your website, made with AI and built to be trustworthy and honest. <a href="/industries/">Try the demos</a>.' },
     { icon: 'users', title: 'White Label &amp; Outsourcing', text: 'Websites, SEO, local SEO, AI visibility, social media and accessibility fixes for agencies and companies, under your brand if you want. <a href="/white-label/">More about white label work</a>.' },
-    { icon: 'wrench', title: 'WordPress Support &amp; Plugins', text: 'One issue fixed and paid for only when you are happy, plus <a href="/plugins/">plugins</a> for Oxygen Builder and Breakdance users, such as <a href="/plugins/oxygen-media-usage-tracker-pro/">Oxygen Media Usage Tracker Pro</a>.' },
+    { icon: 'wrench', title: 'WordPress Support', text: 'One issue fixed and paid for only when you are happy: <a href="/services/wordpress-support/">One-Time WordPress Support</a>.' },
   ]),
 })}
 ${section({

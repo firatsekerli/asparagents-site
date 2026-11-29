@@ -7,16 +7,19 @@ const splitHero = ({ tag, title, intro, actions }) => pageHead({ tag, title, int
 // asparagents pages; processors and retention periods are the ones already confirmed for asparajans.com.
 const media = '';
 const updated = '24 November 2026';
+// Session 10 (29.11.2026): the Privacy Policy now also covers the shop's request forms and payment pages and the
+// customer records (Cloudflare, Turnstile, Resend, iyzico for card payments, Akbank, Gmail backups, business contacts from public sources). DRAFT for Firat.
+const privacyUpdated = '29 November 2026';
 
 const privacy = {
   path: '/privacy-policy/',
   title: 'Privacy Policy | asparagents',
-  description: 'How asparagents.com handles the personal data of visitors and of people who contact us, and the rights you have under the GDPR, the UK GDPR and the CCPA.',
+  description: 'How asparagents handles the personal data of visitors, of people who send a request or pay through our shop, and of our customers, and the rights you have under the GDPR, the UK GDPR, the KVKK and the CCPA.',
   crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy/' }],
   body: `
-${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `<p>How we handle the personal data of visitors of asparagents.com and of people who contact us.</p><p>Data controller: ${site.legalName}</p>`, actions: `<div class="btns"><a class="btn" href="mailto:${site.email}">Privacy Request</a></div>`, media })}
+${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `<p>How we handle the personal data of visitors of asparagents.com, of people who send us a request or pay through our shop, and of our customers.</p><p>Data controller: ${site.legalName}</p>`, actions: `<div class="btns"><a class="btn" href="mailto:${site.email}">Privacy Request</a></div>`, media })}
 <section class="sec"><div class="wrap prose">
-<p>This Privacy Policy explains how ${site.legalName}, who runs asparagents (“we”), handles personal data on asparagents.com. Orders, customer accounts and payments in our shop at <a href="${site.shop}">shop.asparagents.com</a> are covered by the shop’s own privacy policy.</p>
+<p>This Privacy Policy explains how ${site.legalName}, who runs asparagents (“we”), handles personal data on asparagents.com, in the request forms and payment pages of our <a href="${site.shop}">shop</a>, and in the customer records we keep.</p>
 
 <h2>Who we are</h2>
 <p>Name: ${site.legalName}<br>Address: ${site.address.text}<br>Email: <a href="mailto:${site.email}">${site.email}</a><br>WhatsApp: ${site.phone}</p>
@@ -25,6 +28,10 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 <ul>
   <li>Contact details: your name, email address and, if you give them, your phone number and company name.</li>
   <li>Your request: the written or voice message you send through the contact form, by email or on WhatsApp.</li>
+  <li>Shop request forms (One-Time WordPress Support and the free small fix): your name, email address, business name, website address, country and the description of the issue.</li>
+  <li>Payments: what you pay for, the amount, the currency, the payment method you choose and when you pay. For a bank transfer we see the payer’s name, the amount and the reference on our bank statement. If you pay by card, you enter your card details on the payment form of our payment provider iyzico; we receive only the result and a transaction reference, never your card number.</li>
+  <li>Customer records: your company’s name, its contacts, the tax details for invoices (legal name, address and tax ID), and your quotes, payments, invoices and the emails we send you.</li>
+  <li>Business contact details from public sources: to tell businesses about our services, we collect business contact details, such as the business name, website, business email address and phone number and the name and role of the person who runs it, from public sources such as the business’s own website and public business directories.</li>
   <li>Security data: IP address, browser and device information in our hosting provider’s security logs.</li>
   <li>Usage data: how the site is used, collected through analytics and advertising cookies, only if you accept them.</li>
 </ul>
@@ -32,28 +39,36 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 <h2>Why we use it and on what basis</h2>
 <ul>
   <li>To answer your message and prepare a quote, and to perform our services: steps you asked for before a contract, and the contract itself.</li>
+  <li>To send you quotes, payment links, payment reminders and payment confirmations, and to take your payment: the contract.</li>
+  <li>To contact businesses about our services, with business contact details from public sources: our legitimate interest. You can object at any time by replying to our message or by email to <a href="mailto:${site.email}">${site.email}</a>; we then note your objection and do not contact you again.</li>
+  <li>To protect our forms from spam: our legitimate interest. Our shop forms use Cloudflare Turnstile, which checks signals from your browser and your IP address to tell people from bots, and a hidden field that only bots fill in.</li>
   <li>To keep the website secure and prevent misuse: our legitimate interest.</li>
   <li>To measure visits and the effect of our ads: your consent, which you can withdraw at any time through “Cookie Settings”.</li>
   <li>To check which of our Google ads led to an enquiry or a purchase (enhanced conversions): your consent to advertising cookies. If you have given it and you send a form or place an order, your email address, phone number, name and address are converted in your browser into a one-way code (SHA-256 hashing) before they are sent to Google. Google uses the code only to match the enquiry to an ad click and does not receive the readable details from this measurement. Without your consent nothing is sent.</li>
-  <li>To meet legal obligations, such as keeping invoices.</li>
+  <li>To meet legal obligations, such as issuing and keeping invoices.</li>
 </ul>
 
 <h2>Who receives it</h2>
 <ul>
-  <li>Hosting and security: Cloudflare, Inc.</li>
+  <li>Hosting, security, our customer records and the Turnstile spam check: Cloudflare, Inc. Our website, shop and customer database run on Cloudflare.</li>
   <li>Email: Uzman Posta (our mailbox provider).</li>
-  <li>Delivery of form messages: Resend, Inc. (USA).</li>
+  <li>Delivery of our emails (form confirmations, payment links, reminders and payment confirmations): Resend, Inc. (USA).</li>
+  <li>Card payments, if you pay by card: iyzico Ödeme Hizmetleri A.Ş. (Türkiye).</li>
+  <li>Bank transfers: our bank, Akbank T.A.Ş. (Türkiye).</li>
+  <li>Backup copies of our customer records: Google LLC (Gmail).</li>
   <li>Analytics and ad measurement, only with your consent: Google LLC (Google Analytics, Google Ads, Google Tag Manager), including the hashed contact details used for enhanced conversions.</li>
   <li>Usage analytics, only with your consent: Microsoft Corporation (Microsoft Clarity), which records how pages are used, such as clicks, scrolling and the steps of our forms. What you type into form fields is masked and not recorded.</li>
   <li>Public authorities, where the law requires it.</li>
 </ul>
-<p>Some of these providers process data outside the UK and the European Economic Area, mainly in the USA. Where that happens, the transfer relies on the safeguards those providers offer, such as standard contractual clauses.</p>
+<p>We are based in Türkiye, so your data is processed in Türkiye, and some of these providers process it in other countries, mainly in the USA. Where data leaves the UK, the European Economic Area or Türkiye, the transfer relies on the safeguards the law requires, such as standard contractual clauses.</p>
 <p>We do not sell your personal data.</p>
 
 <h2>How long we keep it</h2>
 <ul>
   <li>Messages and correspondence: 2 years from the last contact. If your request becomes a contract, it is kept with the contract records.</li>
-  <li>Contracts, quotes and invoices: as long as the law requires (up to 10 years).</li>
+  <li>Contracts, quotes, payment records and invoices: as long as the law requires (up to 10 years).</li>
+  <li>Shop requests: like messages, 2 years from the last contact, or with the contract records if the request becomes an order.</li>
+  <li>Business contact details from public sources: 2 years from the last contact, unless the business becomes our client. If you object, we keep only what we need to make sure we do not contact you again.</li>
   <li>Session recordings in Microsoft Clarity: 30 days.</li>
   <li>Analytics data: at most 14 months in Google Analytics. For cookie durations see the <a href="/cookie-policy-eu/">Cookie Policy</a>.</li>
   <li>Security logs: for the period our hosting provider sets.</li>
@@ -61,12 +76,13 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 
 <h2>Your rights</h2>
 <p>Under the GDPR and the UK GDPR you have the right to access your personal data, to have it corrected, to have it erased, to restrict or object to its processing, to data portability and to withdraw your consent at any time. You can also complain to your data protection authority, in the UK the Information Commissioner’s Office.</p>
+<p>Under the Turkish Personal Data Protection Law No. 6698 (KVKK) you have the same kinds of rights: to learn whether and how your data is processed, to have it corrected or deleted, to know who receives it, and to object to processing that harms you. You can also complain to the Personal Data Protection Authority (KVKK) in Türkiye.</p>
 <p>If you live in California, the CCPA gives you the right to know which personal data we collected about you, to ask us to delete it, and to ask us not to sell it; we do not sell personal data.</p>
 <p>Send your request to <a href="mailto:${site.email}">${site.email}</a>. We reply within one month.</p>
 
 <h2>Children</h2>
 <p>asparagents.com is not meant for children, and we do not knowingly collect personal data from children under 13. If you think a child has sent us personal data, contact us and we will delete it.</p>
-<p class="meta">Last updated: ${updated}</p>
+<p class="meta">Last updated: ${privacyUpdated}</p>
 </div></section>
 `,
 };
@@ -132,7 +148,7 @@ const notFound = {
   description: 'The page you are looking for could not be found.',
   noindex: true,
   body: `
-${splitHero({ tag: '404', compact: true, title: 'Page [[Not Found]]', intro: '<p>The page you are looking for has moved or no longer exists.</p><p>Looking for a plugin, your account or your order? They are in our <a href="https://shop.asparagents.com/">shop</a>.</p>', actions: '<div class="btns"><a class="btn" href="/">Home Page</a><a class="btn btn-soft" href="/contact/">Contact Us</a></div>', media })}
+${splitHero({ tag: '404', compact: true, title: 'Page [[Not Found]]', intro: '<p>The page you are looking for has moved or no longer exists.</p><p>Looking for a payment link or a request form? They are in our <a href="https://shop.asparagents.com/">shop</a>.</p>', actions: '<div class="btns"><a class="btn" href="/">Home Page</a><a class="btn btn-soft" href="/contact/">Contact Us</a></div>', media })}
 `,
 };
 

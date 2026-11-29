@@ -13,7 +13,7 @@ export const authors = {
 export const site = {
   name: 'asparagents',
   url: 'https://asparagents.com',
-  // WooCommerce (plugins, one-time support, cart, checkout, accounts, licences) lives on its own subdomain.
+  // The shop (request forms and payment pages) lives on its own subdomain.
   shop: 'https://shop.asparagents.com/',
   lang: 'en',
   locale: 'en_GB',
@@ -26,6 +26,9 @@ export const site = {
   sameAs: ['https://www.linkedin.com/in/firatsekerli/'],
   // asparajans and asparagents are Fırat Şekerli's brands; the business is registered in his name.
   legalName: 'Fırat Şekerli',
+  // Tax details for the Terms and the Distance Selling Contract (Firat 29.11.2026).
+  taxNumber: '8010451136',
+  taxOffice: 'Maltepe Vergi Dairesi',
   address: {
     text: 'Söğütözü Mah. Söğütözü Cad. No: 2A, Kapı No: 13, 06510 Çankaya / Ankara / Türkiye',
     street: 'Söğütözü Mah. Söğütözü Cad. No: 2A, Kapı No: 13',
@@ -176,15 +179,4 @@ export const reviews = [
   { name: 'Catherine Dawson', date: '2025-02-19', lang: 'en', text: 'Firat at asparajans has been a great to support to me, always working quickly and communicating well. I have found him to be trustworthy and reliable. Both a good guy and a great developer, I highly recommend.' },
   { name: 'Steve Cornish', date: '2026-10-23', lang: 'en', text: 'Very impressed with this company , its work ethics and very quick to answer queries and to action any issues that are raised. I would and have already recommended this company to friends and colleagues looking for website works,. Firat is fantastic, Keep up the good work.' },
   { name: 'Robert Gavin', date: '2026-10-23', lang: 'en', text: 'Firat and his company are meticulous in every aspect of their work which amounts to a fantastic product.' },
-];
-
-// Plugins sold in the shop (shop.asparagents.com). Prices are the live WooCommerce prices (20.11.2026).
-export const plugins = [
-  {
-    slug: 'oxygen-media-usage-tracker-pro',
-    name: 'Oxygen Media Usage Tracker Pro',
-    short: 'See where every image is used in your Oxygen Builder site, and clean up your media library with confidence.',
-    priceUsd: 27, // Firat 21.11.2026 (was 47)
-    buy: 'product/oxygen-media-usage-tracker-pro/',
-  },
 ];

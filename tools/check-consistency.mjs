@@ -1,13 +1,13 @@
 // Site-wide consistency check (Firat 26.11.2026: a change must never leave the site saying two different things).
 // Runs at the end of node build.mjs on the built dist/ folder and stops the build when:
 // - a plan name is followed in the same sentence by a price that is not the plan's price in src/prices.mjs,
-// - the bundle, the plugin price or a fact from src/facts.mjs is stated with another value,
+// - the bundle or a fact from src/facts.mjs is stated with another value,
 // - a {{price:...}} or {{fact:...}} placeholder was left unfilled.
 // Also usable on its own: node tools/check-consistency.mjs (after a build).
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { planNames, priceOf, bundle, plugin } from '../src/facts.mjs';
+import { planNames, priceOf, bundle } from '../src/facts.mjs';
 
 const MONEY = /[$£€]\s?([0-9][0-9,]*)/;
 const text = (html) =>
@@ -40,13 +40,6 @@ export function checkText(t, where) {
       if (+t2[1].replace(/,/g, '') !== bundle.usd) say(`bundle should be $${bundle.usd}`, s);
       s = s.replace(t2[0], ' ');
     }
-    if (plugin) {
-      const pm = s.match(new RegExp(plugin.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^$£€]{0,60}?[$£€]\\s?([0-9][0-9,]*)'));
-      if (pm) {
-        if (+pm[1].replace(/,/g, '') !== plugin.priceUsd) say(`${plugin.name} should be $${plugin.priceUsd}`, s);
-        s = s.replace(pm[0], ' ');
-      }
-    }
     // plan name, then the first amount after it with no other plan name in between
     const hits = [];
     for (const { id, n } of names) {
@@ -73,8 +66,6 @@ export function checkText(t, where) {
     if (since && since[1] !== '2013') say('the start year should be 2013', s);
     const hp = s.match(/(\d+) homepage designs/);
     if (hp && hp[1] !== '2' && !/selected/i.test(s)) say('Irish leads get 2 homepage designs', s);
-    const rf = s.match(/(\d+)-day refund/);
-    if (rf && rf[1] !== '7') say('plugin refund is 7 days', s);
   }
   return problems;
 }

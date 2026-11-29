@@ -43,10 +43,9 @@
 ## Company
 
 - [About asparagents and Fırat Şekerli](https://asparagents.com/about-us/)
-- [Plugins](https://asparagents.com/plugins/): WordPress plugins for Oxygen Builder and Breakdance users, such as Oxygen Media Usage Tracker Pro ({{price:plugin}}, 7-day refund for technical issues)
 - [Blog](https://asparagents.com/blog/): guides on WordPress, SEO, local SEO, GEO and white label work
 - [Contact](https://asparagents.com/contact/): info@asparagents.com, WhatsApp +90 533 631 19 07
-- [Shop](https://shop.asparagents.com/): plugins and one-time WordPress support
+- [Shop](https://shop.asparagents.com/): one-time WordPress support
 
 ## Turkish studio
 
