@@ -5,19 +5,23 @@ import { facts } from '../facts.mjs';
 // Terms and Conditions, Delivery and Refund, and the Distance Selling Contract (Session 10, 29.11.2026). They replace
 // the WooCommerce pages on shop.asparagents.com (same URLs, which used to redirect there). They describe how the new
 // shop and CRM work: quotes, payment links by email, bank transfer (SWIFT) in USD and EUR, card payment through
-// iyzico once it is offered, 50% deposits for websites, pay after approval for One-Time WordPress Support.
+// iyzico once it is offered, 50% deposits for websites, pay after approval for One-Time WordPress Support, and the
+// 14-day right to cancel of consumers in the UK and the EU (Firat's answers, 29.11.2026).
 // DRAFT for Firat's review: not live until he approves.
 const updated = '29 November 2026';
 const freeFix = facts.find((f) => f.id === 'free-fix-minutes').value;
 const example = byId('wordpress-website').usd;
 const mail = `<a href="mailto:${site.email}">${site.email}</a>`;
 const head = (title, intro) => pageHead({ tag: 'Legal', title, intro });
-const seller = `<p>${site.legalName}, sole proprietorship registered in Türkiye<br>Address: ${site.address.text}<br>Email: ${mail}<br>Phone and WhatsApp: ${site.phone}</p>`;
+if (!site.taxOffice) console.warn('PENDING Firat: the tax office (site.taxOffice) for the seller details on the legal pages');
+const taxOffice = site.taxOffice || '[tax office: to be added]';
+const seller = `<p>${site.legalName}, sole proprietorship registered in Türkiye<br>Tax office: ${taxOffice}, tax number: ${site.taxNumber}<br>Address: ${site.address.text}<br>Email: ${mail}<br>Phone and WhatsApp: ${site.phone}</p>`;
+const consumerWho = 'a consumer, buying for yourself and not for a business, who lives in the United Kingdom or the European Union';
 
 const terms = {
   path: '/terms-and-conditions/',
   title: 'Terms and Conditions | asparagents',
-  description: 'The terms for asparagents services: quotes, prices and currencies, payment links, bank transfer and card payment, deposits, monthly services and refunds.',
+  description: 'The terms for asparagents services: quotes, prices and currencies, payment links, bank transfer and card payment, deposits, monthly services, refunds and the right to cancel.',
   crumbs: [{ name: 'Terms and Conditions', path: '/terms-and-conditions/' }],
   body: `
 ${head('Terms and [[Conditions]]', '<p>The terms for our services and for the use of asparagents.com.</p>')}
@@ -49,7 +53,7 @@ ${seller}
 <p>A payment link is valid for 30 days. While a payment is open, we send a reminder once a week, at most 4 reminders. An unused link expires after 30 days, and we can send you a new one at any time. Once you have chosen a bank transfer, the bank details stay valid until your money arrives. We confirm by email when your payment has arrived.</p>
 
 <h2>Websites and online shops</h2>
-<p>Websites and online shops are paid in two parts: a deposit of 50% of the price after you accept the quote, and the remaining 50% on delivery, when we hand over the finished website or shop. We start the build when the deposit has arrived. The time the work takes is agreed in the quote.</p>
+<p>Websites and online shops are paid in two parts: a deposit of 50% of the price after you accept the quote, and the remaining 50% on delivery, before we hand over the logins to the finished website or shop. We start the build when the deposit has arrived. The time the work takes is agreed in the quote.</p>
 
 <h2>One-Time WordPress Support</h2>
 <p>One-Time WordPress Support fixes one issue on your website, for the price shown on our <a href="/prices/">prices page</a>. You describe the issue in the request form. We back up your website before we change anything and record our screen while we work. When the fix is done, you check it, and you pay only after you have approved the fix, through the payment link we send you. If we cannot fix the issue, you pay nothing.</p>
@@ -59,10 +63,16 @@ ${seller}
 <p>We offer one free small fix per business: up to ${freeFix} of work on one issue, at no cost. A business has used its free small fix once it has sent a free fix request for its website. If the issue needs more than ${freeFix}, we tell you before we do more and offer One-Time WordPress Support or a quote.</p>
 
 <h2>Monthly services</h2>
-<p>SEO, Local SEO and GEO and Social Media Management are monthly services, charged each month in advance. You can cancel at any time by email. The service then ends at the end of the month you have already paid for, and that month is not refunded.</p>
+<p>SEO, Local SEO and GEO and Social Media Management are monthly services, paid in advance for each billing period: every month, on the same day of the month as the first payment. You can cancel at any time by email. The service then ends at the end of the billing period you have already paid for, and that billing period is not refunded.</p>
 
 <h2>Cancellations and refunds</h2>
-<p>A website or shop cancelled before the build starts is refunded in full. If it is cancelled after the build has started, we keep the 50% deposit. One-Time WordPress Support is not refunded after payment, because you pay only after you have approved the fix. The details are on the <a href="/delivery-and-refund/">Delivery and Refund</a> page.</p>
+<p>A website or shop cancelled before the build starts is refunded in full. If it is cancelled after the build has started, we keep the 50% deposit and do not charge the remaining 50%. One-Time WordPress Support is not refunded after payment, because you pay only after you have approved the fix. Consumers in the UK and the EU also have the right to cancel described below. The details are on the <a href="/delivery-and-refund/">Delivery and Refund</a> page.</p>
+
+<h2>Your right to cancel as a consumer in the UK or the EU</h2>
+<p>If you are ${consumerWho}, you can cancel your contract with us within 14 days of the day it was concluded, without giving a reason. To cancel, tell us by email to ${mail}. You can use the model cancellation form on the <a href="/delivery-and-refund/">Delivery and Refund</a> page, but you do not have to. If you cancel within the 14 days, we refund your payments within 14 days of your cancellation, in the currency and by the method you paid with, less any amount due for work already done as described next.</p>
+<p>We start work within the 14 days only if you expressly ask us to. If you asked us to start and you cancel within the 14 days, you pay only a proportionate amount for the work done up to your cancellation, and we refund the rest. For you, the rule that we keep the 50% deposit applies only after the 14 days, or once the service has been fully performed.</p>
+<p>You lose the right to cancel once the service has been fully performed, if you asked us to start it within the 14 days and acknowledged that you would lose the right once it was fully performed.</p>
+<p>Business customers do not have this right to cancel; for them the refund rules above apply as they are.</p>
 
 <h2>Your part</h2>
 <p>You give us the information, content and access the work needs, and you make sure you may use the texts, images and other content you send us.</p>
@@ -86,7 +96,7 @@ ${seller}
 const delivery = {
   path: '/delivery-and-refund/',
   title: 'Delivery and Refund | asparagents',
-  description: 'How asparagents delivers its services, when payments are refunded, and what happens with unpaid payment links.',
+  description: 'How asparagents delivers its services, when payments are refunded, the right to cancel of consumers in the UK and the EU, and what happens with unpaid payment links.',
   crumbs: [{ name: 'Delivery and Refund', path: '/delivery-and-refund/' }],
   body: `
 ${head('Delivery and [[Refund]]', '<p>How we deliver our services and when you get your money back.</p>')}
@@ -94,10 +104,10 @@ ${head('Delivery and [[Refund]]', '<p>How we deliver our services and when you g
 <h2>Delivery</h2>
 <p>All our services are delivered online. Nothing is shipped.</p>
 <ul>
-  <li>Websites and online shops: we deliver the finished website or shop within the time agreed in the quote, and hand it over to you.</li>
+  <li>Websites and online shops: we deliver the finished website or shop within the time agreed in the quote. The remaining 50% of the price is due on delivery, before we hand over the logins.</li>
   <li>One-Time WordPress Support: we fix the issue on your website and tell you by email when it is ready for you to check. We agree the timing with you by email.</li>
   <li>Free small fix: up to ${freeFix} of work on one issue, once per business, delivered the same way.</li>
-  <li>Monthly services: the work described in your quote, every month, with a monthly report.</li>
+  <li>Monthly services: the work described in your quote, in every billing period, with a monthly report.</li>
 </ul>
 
 <h2>Refunds</h2>
@@ -111,9 +121,23 @@ ${head('Delivery and [[Refund]]', '<p>How we deliver our services and when you g
 <h3>Free small fix</h3>
 <p>The free small fix costs nothing, so there is nothing to refund.</p>
 <h3>Monthly services</h3>
-<p>You can cancel at any time by email. The service ends at the end of the month you have already paid for, and that month is not refunded.</p>
+<p>Monthly services are paid in advance for each billing period, every month on the same day as the first payment. You can cancel at any time by email. The service ends at the end of the billing period you have already paid for, and that billing period is not refunded.</p>
 <h3>How refunds are paid</h3>
 <p>We refund in the currency you paid in, to the bank account or card you paid from, within 14 days of the cancellation.</p>
+
+<h2>Consumers in the UK and the EU</h2>
+<p>If you are ${consumerWho}, you can cancel within 14 days of the day the contract was concluded, without giving a reason, by email to ${mail}. We refund your payments within 14 days of your cancellation.</p>
+<ul>
+  <li>We start work within the 14 days only if you expressly ask us to. If you asked us to start and then cancel within the 14 days, you pay only a proportionate amount for the work done up to your cancellation, and we refund the rest.</li>
+  <li>For you, the rule that we keep the 50% deposit of a website or shop applies only after the 14 days, or once the work has been fully performed.</li>
+  <li>For a monthly service, a cancellation within the first 14 days means you pay for the days of service up to your cancellation, and we refund the rest of that billing period.</li>
+  <li>For One-Time WordPress Support you pay only after you have approved the fix, so a cancellation before that costs you nothing.</li>
+  <li>You lose the right to cancel once a service has been fully performed, if you asked us to start it within the 14 days and acknowledged that you would lose the right once it was fully performed.</li>
+</ul>
+<p>Business customers do not have this right to cancel; for them the refund rules above apply as they are.</p>
+<h3>Model cancellation form</h3>
+<p>You can copy this into an email to ${mail}. Using it is optional.</p>
+<blockquote><p>To: ${site.legalName} (asparagents), ${site.address.text}, ${site.email}<br>I hereby give notice that I cancel my contract for the following service:<br>Service: …<br>Ordered or quote accepted on: …<br>Name: …<br>Address: …<br>Date: …</p></blockquote>
 
 <h2>Unpaid payment links</h2>
 <p>A payment link is valid for 30 days. While a payment is open, we send a reminder once a week, at most 4 reminders. An unused link expires after 30 days, and we can send you a new one at any time.</p>
@@ -142,15 +166,17 @@ ${seller}
 <p>This contract sets out the rights and obligations of the Buyer and the Seller for the service the Buyer buys at a distance: the service, price, currency and payment method shown in the accepted quote, the request confirmation or the payment page.</p>
 
 <h2>3 Service, price and payment</h2>
-<p>The main features of the service, its total price and its currency are shown in the quote or on the payment page before the Buyer pays. We add no VAT, so the price shown is the total price. The Buyer pays by bank transfer (SWIFT) or, where the payment page offers it, by card through iyzico. The payment terms are those in our <a href="/terms-and-conditions/">Terms and Conditions</a>: for websites and online shops a 50% deposit after the quote and 50% on delivery; for One-Time WordPress Support payment after the Buyer has approved the fix; monthly services each month. The invoice is issued from Türkiye and sent by email after payment.</p>
+<p>The main features of the service, its total price and its currency are shown in the quote or on the payment page before the Buyer pays. We add no VAT, so the price shown is the total price. The Buyer pays by bank transfer (SWIFT) or, where the payment page offers it, by card through iyzico. The payment terms are those in our <a href="/terms-and-conditions/">Terms and Conditions</a>: for websites and online shops a 50% deposit after the quote and the remaining 50% on delivery, before the logins are handed over; for One-Time WordPress Support payment after the Buyer has approved the fix; monthly services in advance for each billing period, every month on the same day as the first payment. The invoice is issued from Türkiye and sent by email after payment.</p>
 
 <h2>4 Performance</h2>
 <p>All services are delivered online, within the time agreed in the quote or by email. If the Seller cannot perform the service, the Seller tells the Buyer in writing within 3 days of learning this, and refunds every payment received for it within 14 days.</p>
 
 <h2>5 Right of withdrawal</h2>
-<p>A Buyer who is a consumer may withdraw from this contract within 14 days of its conclusion, without giving a reason, by email to ${mail}. The Seller then refunds every payment received within 14 days of the notice, in the currency and by the method of the payment.</p>
-<p>The right of withdrawal ends for a service whose performance has started, at the Buyer’s request and with the Buyer’s approval, before the 14 days are over. For websites and online shops, the Seller starts the build only after the deposit has arrived; when the Buyer pays the deposit and asks for the build to start, the Buyer agrees that the right of withdrawal ends when the build starts. After that, a cancellation follows the refund rules on the <a href="/delivery-and-refund/">Delivery and Refund</a> page. One-Time WordPress Support is performed before the Buyer pays, so the right of withdrawal does not apply to it once the Buyer has approved the fix.</p>
-<p>The right of withdrawal applies to consumers. It does not apply to a Buyer who buys for a business or profession.</p>
+<p>A Buyer who is a consumer may withdraw from this contract within 14 days of its conclusion, without giving a reason, by email to ${mail}. The model cancellation form on the <a href="/delivery-and-refund/">Delivery and Refund</a> page can be used but is not required. The Seller refunds the payments received within 14 days of the notice, in the currency and by the method of the payment, less any amount due under the next paragraphs.</p>
+<p>The Seller starts work within the 14 days only if the Buyer expressly asks for it. A consumer who lives in the United Kingdom or the European Union and who asked the Seller to start, then withdraws within the 14 days, pays only a proportionate amount for the work done up to the withdrawal, and the Seller refunds the rest. For such a consumer the rule that the Seller keeps the 50% deposit of a website or shop applies only after the 14 days, or once the service has been fully performed. Such a consumer loses the right of withdrawal once the service has been fully performed, if they asked the Seller to start within the 14 days and acknowledged that they would lose the right once it was fully performed.</p>
+<p>For any other consumer, the right of withdrawal ends for a service whose performance has started with the consumer’s express approval before the 14 days are over, as the Regulation on Distance Contracts provides.</p>
+<p>One-Time WordPress Support is performed before the Buyer pays, and the Buyer pays only after approving the fix, so a withdrawal before the approval costs the Buyer nothing.</p>
+<p>The right of withdrawal applies to consumers only. It does not apply to a Buyer who buys for a business or profession; for such a Buyer the refund rules on the <a href="/delivery-and-refund/">Delivery and Refund</a> page apply as they are.</p>
 
 <h2>6 Information before the contract</h2>
 <p>The Buyer confirms that, before paying, they have read the main features of the service, the total price and currency, the payment method, the delivery and the refund rules, in the quote or on the payment page and in our <a href="/terms-and-conditions/">Terms and Conditions</a>, <a href="/delivery-and-refund/">Delivery and Refund</a> page and <a href="/privacy-policy/">Privacy Policy</a>.</p>

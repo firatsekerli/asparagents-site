@@ -8,7 +8,7 @@ const splitHero = ({ tag, title, intro, actions }) => pageHead({ tag, title, int
 const media = '';
 const updated = '24 November 2026';
 // Session 10 (29.11.2026): the Privacy Policy now also covers the shop's request forms and payment pages and the
-// customer records (Cloudflare, Turnstile, Resend, iyzico for card payments, Akbank, Google backups). DRAFT for Firat.
+// customer records (Cloudflare, Turnstile, Resend, iyzico for card payments, Akbank, Gmail backups, business contacts from public sources). DRAFT for Firat.
 const privacyUpdated = '29 November 2026';
 
 const privacy = {
@@ -31,6 +31,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
   <li>Shop request forms (One-Time WordPress Support and the free small fix): your name, email address, business name, website address, country and the description of the issue.</li>
   <li>Payments: what you pay for, the amount, the currency, the payment method you choose and when you pay. For a bank transfer we see the payer’s name, the amount and the reference on our bank statement. If you pay by card, you enter your card details on the payment form of our payment provider iyzico; we receive only the result and a transaction reference, never your card number.</li>
   <li>Customer records: your company’s name, its contacts, the tax details for invoices (legal name, address and tax ID), and your quotes, payments, invoices and the emails we send you.</li>
+  <li>Business contact details from public sources: to tell businesses about our services, we collect business contact details, such as the business name, website, business email address and phone number and the name and role of the person who runs it, from public sources such as the business’s own website and public business directories.</li>
   <li>Security data: IP address, browser and device information in our hosting provider’s security logs.</li>
   <li>Usage data: how the site is used, collected through analytics and advertising cookies, only if you accept them.</li>
 </ul>
@@ -39,6 +40,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 <ul>
   <li>To answer your message and prepare a quote, and to perform our services: steps you asked for before a contract, and the contract itself.</li>
   <li>To send you quotes, payment links, payment reminders and payment confirmations, and to take your payment: the contract.</li>
+  <li>To contact businesses about our services, with business contact details from public sources: our legitimate interest. You can object at any time by replying to our message or by email to <a href="mailto:${site.email}">${site.email}</a>; we then note your objection and do not contact you again.</li>
   <li>To protect our forms from spam: our legitimate interest. Our shop forms use Cloudflare Turnstile, which checks signals from your browser and your IP address to tell people from bots, and a hidden field that only bots fill in.</li>
   <li>To keep the website secure and prevent misuse: our legitimate interest.</li>
   <li>To measure visits and the effect of our ads: your consent, which you can withdraw at any time through “Cookie Settings”.</li>
@@ -53,7 +55,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
   <li>Delivery of our emails (form confirmations, payment links, reminders and payment confirmations): Resend, Inc. (USA).</li>
   <li>Card payments, if you pay by card: iyzico Ödeme Hizmetleri A.Ş. (Türkiye).</li>
   <li>Bank transfers: our bank, Akbank T.A.Ş. (Türkiye).</li>
-  <li>Backup copies of our customer records: Google LLC (Gmail and Google Drive).</li>
+  <li>Backup copies of our customer records: Google LLC (Gmail).</li>
   <li>Analytics and ad measurement, only with your consent: Google LLC (Google Analytics, Google Ads, Google Tag Manager), including the hashed contact details used for enhanced conversions.</li>
   <li>Usage analytics, only with your consent: Microsoft Corporation (Microsoft Clarity), which records how pages are used, such as clicks, scrolling and the steps of our forms. What you type into form fields is masked and not recorded.</li>
   <li>Public authorities, where the law requires it.</li>
@@ -66,6 +68,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
   <li>Messages and correspondence: 2 years from the last contact. If your request becomes a contract, it is kept with the contract records.</li>
   <li>Contracts, quotes, payment records and invoices: as long as the law requires (up to 10 years).</li>
   <li>Shop requests: like messages, 2 years from the last contact, or with the contract records if the request becomes an order.</li>
+  <li>Business contact details from public sources: 2 years from the last contact, unless the business becomes our client. If you object, we keep only what we need to make sure we do not contact you again.</li>
   <li>Session recordings in Microsoft Clarity: 30 days.</li>
   <li>Analytics data: at most 14 months in Google Analytics. For cookie durations see the <a href="/cookie-policy-eu/">Cookie Policy</a>.</li>
   <li>Security logs: for the period our hosting provider sets.</li>
