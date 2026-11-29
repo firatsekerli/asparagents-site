@@ -123,7 +123,7 @@ ${head('Delivery and [[Refund]]', '<p>How we deliver our services and when you g
 <h3>Monthly services</h3>
 <p>Monthly services are paid in advance for each billing period, every month on the same day as the first payment. You can cancel at any time by email. The service ends at the end of the billing period you have already paid for, and that billing period is not refunded.</p>
 <h3>How refunds are paid</h3>
-<p>We refund in the currency you paid in, to the bank account or card you paid from, within 14 days of the cancellation.</p>
+<p>We refund in the currency you paid in, to the bank account or card you paid from, within 14 days of the cancellation. For refunds by bank transfer, we pay our bank’s charges and you pay your bank’s charges.</p>
 
 <h2>Consumers in the UK and the EU</h2>
 <p>If you are ${consumerWho}, you can cancel within 14 days of the day the contract was concluded, without giving a reason, by email to ${mail}. We refund your payments within 14 days of your cancellation.</p>
