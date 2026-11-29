@@ -26,9 +26,9 @@ export const site = {
   sameAs: ['https://www.linkedin.com/in/firatsekerli/'],
   // asparajans and asparagents are Fırat Şekerli's brands; the business is registered in his name.
   legalName: 'Fırat Şekerli',
-  // Tax details for the Terms and the Distance Selling Contract (Firat 29.11.2026). The tax office is still to come.
+  // Tax details for the Terms and the Distance Selling Contract (Firat 29.11.2026).
   taxNumber: '8010451136',
-  taxOffice: null,
+  taxOffice: 'Maltepe Vergi Dairesi',
   address: {
     text: 'Söğütözü Mah. Söğütözü Cad. No: 2A, Kapı No: 13, 06510 Çankaya / Ankara / Türkiye',
     street: 'Söğütözü Mah. Söğütözü Cad. No: 2A, Kapı No: 13',
