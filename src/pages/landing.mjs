@@ -2,7 +2,6 @@ import { site, section, cards, steps, checklist, faqBand, stepForm, reviewsBand,
 import { byId, priceCard, priceStrip, m } from '../prices.mjs';
 // Prices always come from src/prices.mjs (never typed here), so a price change reaches every landing page.
 const P = (id) => m(byId(id).usd);
-import { plugins } from '../site.mjs';
 import { demoCss, tabsJs, lockJs } from '../demos/common.mjs';
 import { makeTradesDemo } from '../demos/trades.mjs';
 
@@ -285,7 +284,6 @@ const electricians = tradePage({
 // with any issues"; the one-time fix is 27 for any platform).
 
 const fixCard = (name, sub) => ({ ...byId('one-time-wordpress-support'), id: 'one-time-fix', name, sub, cta: ['Describe Your Issue', '#quote'] });
-const plugin = plugins[0];
 
 const helpPage = (c) => {
   const faq = faqBand(
@@ -372,7 +370,6 @@ const wordpressHelp = helpPage({
   toolsTitle: 'More Than WordPress [[Fixes]]',
   toolsIntro: 'When your WordPress site needs something new rather than a fix, we build it: WordPress plugins, web apps and tools that work inside your site.',
   tools: [
-    { icon: 'plug', title: 'Our Own WordPress Plugins', text: `${plugin.name}: ${plugin.short.charAt(0).toLowerCase()}${plugin.short.slice(1)} <a href="/plugins/${plugin.slug}/">See the plugin</a>.` },
     { icon: 'report', title: 'Quote and Booking Tools', text: 'Quote forms, calculators and booking tools built into WordPress and managed from your dashboard. <a href="/industries/">Try the demos</a>.' },
     { icon: 'code', title: 'Custom Features', text: 'A feature your theme or plugins cannot do, built for your WordPress site and documented.' },
   ],

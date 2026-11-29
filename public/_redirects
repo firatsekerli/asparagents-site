@@ -15,9 +15,11 @@
 /my-account             https://shop.asparagents.com/my-account/ 301
 /product/*              https://shop.asparagents.com/product/:splat 301
 /product-category/*     https://shop.asparagents.com/product-category/:splat 301
-/terms-and-conditions/  https://shop.asparagents.com/terms-and-conditions/ 301
-/delivery-and-refund/   https://shop.asparagents.com/delivery-and-refund/ 301
-/distance-selling-contract/ https://shop.asparagents.com/distance-selling-contract/ 301
+# Terms and Conditions, Delivery and Refund and the Distance Selling Contract are pages of this site again (Session 10).
+
+# The Plugins page was removed (Session 10, plugins and licences are no longer sold).
+/plugins/*              /services/ 301
+/plugins                /services/ 301
 
 # Old WordPress URLs on the new site
 /how-to-create-user-account-on-wordpress/ /blog/ 301
