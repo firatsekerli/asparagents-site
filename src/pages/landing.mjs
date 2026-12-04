@@ -326,7 +326,7 @@ ${section({
     <p class="label">One Developer</p>
     <h2 class="h2">${tt(c.h.developer)}</h2>
     <p>${c.developer}</p>
-    ${checklist(['Live sites built for businesses in England, Ireland, the United States and Türkiye', 'Our own WordPress plugins, sold in our shop', 'English or Turkish, usually within minutes'])}
+    ${checklist(['Live sites built for businesses in England, Ireland, the United States and Türkiye', 'Our own <a href="/plugins/">free WordPress plugins</a>', 'English or Turkish, usually within minutes'])}
     <p><a class="card-link" href="/references/">See our work</a></p>
   </div></div>`,
 })}

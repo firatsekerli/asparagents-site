@@ -149,7 +149,7 @@ const notFound = {
   description: 'The page you are looking for could not be found.',
   noindex: true,
   body: `
-${splitHero({ tag: '404', compact: true, title: 'Page [[Not Found]]', intro: '<p>The page you are looking for has moved or no longer exists.</p><p>Looking for a payment link or a request form? They are in our <a href="https://shop.asparagents.com/">shop</a>.</p>', actions: '<div class="btns"><a class="btn" href="/">Home Page</a><a class="btn btn-soft" href="/contact/">Contact Us</a></div>', media })}
+${splitHero({ tag: '404', compact: true, title: 'Page [[Not Found]]', intro: '<p>The page you are looking for has moved or no longer exists.</p><p>Looking for a plugin? See our <a href="/plugins/">free plugins</a>. For a fix or a quote, send the <a href="/contact/">contact form</a>.</p>', actions: '<div class="btns"><a class="btn" href="/">Home Page</a><a class="btn btn-soft" href="/contact/">Contact Us</a></div>', media })}
 `,
 };
 
