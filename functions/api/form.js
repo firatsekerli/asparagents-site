@@ -15,7 +15,7 @@
 // Abuse protection: origin/size checks and spam filters below, plus a Cloudflare rate-limiting rule on
 // POST /api/form (Security > WAF > Rate limiting rules) that blocks an IP sending too many requests.
 
-const LABELS = { quote: 'Quote request (asparagents)', partner: 'Agency partner request (asparagents)', iletisim: 'Contact form (asparagents)' };
+const LABELS = { quote: 'Quote request (asparagents)', partner: 'Agency partner request (asparagents)', iletisim: 'Contact form (asparagents)', plugin: 'Plugin request (asparagents)' };
 const FIELDS = [
   ['need', 'Needs'],
   ['detail', 'Details'],
