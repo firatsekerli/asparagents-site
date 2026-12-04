@@ -6,8 +6,9 @@
 // decision) and the structured data stay in US dollars. UK monthly services are charged in US dollars too, so in the UK
 // only one-time amounts change; monthly amounts are marked <span class="m mo">. ?cc=GB etc.
 // previews a country. public/_routes.json limits this function to the pages that show prices and "/api/*".
-const SHOP = 'https://shop.asparagents.com';
-const KEYS = ['download_file', 'add-to-cart', 'wc-api', 'wc-ajax', 'order', 'key', 'p', 'page_id', 'post_type', 's'];
+// The shop is retired (04.12.2026): old shop links go to the free plugins, old WordPress query links to the page itself.
+const SHOP_KEYS = ['download_file', 'add-to-cart', 'wc-api', 'wc-ajax', 'order', 'key'];
+const KEYS = [...SHOP_KEYS, 'p', 'page_id', 'post_type', 's'];
 
 const EURO = ['AT', 'BE', 'HR', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES'];
 // [sign, name, monthly too]
@@ -53,7 +54,7 @@ export async function onRequest({ request, next }) {
   if (moved) return Response.redirect(moved, 301);
   if (url.pathname === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (!url.pathname.startsWith('/api/') && KEYS.some((k) => url.searchParams.has(k))) {
-    return Response.redirect(`${SHOP}${url.pathname}${url.search}`, request.method === 'GET' || request.method === 'HEAD' ? 301 : 308);
+    return Response.redirect(SHOP_KEYS.some((k) => url.searchParams.has(k)) ? `${url.origin}/plugins/` : `${url.origin}${url.pathname}`, 301);
   }
   const res = await next();
   if (url.pathname.startsWith('/api/') || request.method !== 'GET' || !(res.headers.get('content-type') || '').includes('text/html')) return res;

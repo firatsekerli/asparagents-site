@@ -13,8 +13,6 @@ export const authors = {
 export const site = {
   name: 'asparagents',
   url: 'https://asparagents.com',
-  // The shop (request forms and payment pages) lives on its own subdomain.
-  shop: 'https://shop.asparagents.com/',
   lang: 'en',
   locale: 'en_GB',
   phone: '+90 533 631 19 07',

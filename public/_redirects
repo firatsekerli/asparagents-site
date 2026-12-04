@@ -1,19 +1,17 @@
-# asparagents.com: the WooCommerce shop moved to shop.asparagents.com, which is being retired (Firat 04.12.2026).
-# Shop pages now go to the matching page here; wp-admin, wp-json and the rest still reach the shop until it is closed.
-# 308 keeps the request method (POST stays POST), which plugin licence checks and API calls need.
-/wp-json/*              https://shop.asparagents.com/wp-json/:splat 308
-/wp-admin/*             https://shop.asparagents.com/wp-admin/:splat 308
-/wp-login.php           https://shop.asparagents.com/wp-login.php 308
-/wp-content/*           https://shop.asparagents.com/wp-content/:splat 301
-/xmlrpc.php             https://shop.asparagents.com/xmlrpc.php 308
+# asparagents.com: the WooCommerce shop (shop.asparagents.com) is retired (Firat 04.12.2026); its pages go to the
+# matching page here, and shop.asparagents.com itself redirects to asparagents.com (Cloudflare redirect rule).
+/wp-admin/*             / 301
+/wp-admin               / 301
+/wp-login.php           / 301
+/xmlrpc.php             / 301
+/my-account/*           /contact/ 301
+/my-account             /contact/ 301
 /shop/*                 /plugins/ 301
 /shop                   /plugins/ 301
 /cart/*                 /contact/ 301
 /cart                   /contact/ 301
 /checkout/*             /contact/ 301
 /checkout               /contact/ 301
-/my-account/*           https://shop.asparagents.com/my-account/:splat 301
-/my-account             https://shop.asparagents.com/my-account/ 301
 /product/breakdance-form-send-pdf/*      /plugins/breakdance-form-send-pdf/ 301
 /product/breakdance-form-send-pdf        /plugins/breakdance-form-send-pdf/ 301
 /product/oxygen-media-usage-tracker-pro/* /plugins/oxygen-media-usage-tracker-pro/ 301
