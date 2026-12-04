@@ -51,6 +51,7 @@ ul { margin: 0 0 16px; }
 .btn-soft { background: var(--blue-soft); color: var(--blue); box-shadow: none; }
 .btn-soft:hover { background: #ced9c1; box-shadow: none; }
 .btn-sm { min-height: 40px; padding: 8px 22px; font-size: 14px; }
+span.btn, span.btn:hover { cursor: default; transform: none; background: var(--blue); box-shadow: 0 4px 9px rgba(74, 107, 53, 0.2); } /* button look without a link yet (footer, Firat 04.12.2026) */
 
 /* Header: white bar with the grey logo; over the home hero it is transparent with white text */
 .site-header { position: relative; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
