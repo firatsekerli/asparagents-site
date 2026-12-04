@@ -110,15 +110,21 @@ const plugins = [
     ],
     extra: section({
       tone: 'white',
-      tag: 'Known Limitations',
-      title: 'What It [[Does Not]] Detect',
-      intro: '<p>The plugin scans the content Oxygen stores in the database (JSON data, cached CSS and templates). This keeps it fast and simple, and element-level CSS (Code Blocks, Advanced CSS) is fully supported. It does not detect:</p>',
-      body: checklist([
-        'Universal CSS (Settings, CSS), which Oxygen compiles to static files rather than the database',
-        'CSS and JavaScript files added by other plugins outside Oxygen’s data',
-        'Images loaded by shortcodes at runtime, for example by Ultimate Member or BuddyPress',
-        'Images added to posts in the block editor or the Classic Editor, which live in the post content',
-      ]),
+      body: twoCol({
+        cls: 'form-right',
+        html: `<p class="label">Known Limitations</p><h2 class="h2">${tt('What It [[Does Not]] Detect')}</h2>
+        <p>The plugin scans what Oxygen stores in the database: JSON data, cached CSS and templates. This keeps it fast and simple.</p>
+        <p>Element-level CSS in Code Blocks and Advanced CSS is fully supported.</p>`,
+        media: `<div class="rule-demo limits" aria-label="Not detected">
+          <p class="rule-demo-title">Not detected</p>
+          <ul>
+            <li><span class="rule-n">Universal CSS</span><span>Settings, CSS: Oxygen compiles it to static files, not the database.</span></li>
+            <li><span class="rule-n">Other plugins’ files</span><span>CSS and JavaScript files added by other plugins, outside Oxygen’s data.</span></li>
+            <li><span class="rule-n">Shortcode images</span><span>Images loaded by shortcodes at runtime, for example by Ultimate Member or BuddyPress.</span></li>
+            <li><span class="rule-n">Post editor images</span><span>Images added to posts in the block editor or the Classic Editor, which live in the post content.</span></li>
+          </ul>
+        </div>`,
+      }),
     }),
   },
 ];
