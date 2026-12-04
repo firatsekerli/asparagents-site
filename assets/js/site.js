@@ -344,6 +344,22 @@
   var banner = document.querySelector('.consent');
   var read = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   var write = function (v) { try { localStorage.setItem(KEY, v); } catch (e) { /* storage blocked: choice lasts this page view */ } };
+  // First page of the visit, for each lead's source in the CRM (Firat 04.12.2026: "we should see the source").
+  // Kept in sessionStorage (gone when the tab closes) and only after the visitor accepted analytics;
+  // without it only the page the form is sent from is known.
+  var TOUCH = 'ag-touch';
+  var hereTouch = function () {
+    var q = new URLSearchParams(location.search), ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { ref = ''; }
+    return { landing: location.pathname, referrer: ref, utmSource: q.get('utm_source') || '', utmMedium: q.get('utm_medium') || '', utmCampaign: q.get('utm_campaign') || '', fromAd: /[?&](gclid|gbraid|wbraid)=/.test(location.search) };
+  };
+  var saveTouch = function () { try { if (!sessionStorage.getItem(TOUCH)) sessionStorage.setItem(TOUCH, JSON.stringify(hereTouch())); } catch (e) { /* storage blocked */ } };
+  window.agTouch = function () {
+    try { var t = sessionStorage.getItem(TOUCH); if (t) return JSON.parse(t); } catch (e) { /* storage blocked */ }
+    var h = hereTouch();
+    h.landing = ''; // not stored, so the first page of the visit is unknown
+    return h;
+  };
   var gtmLoaded = false;
   // Only the live site sends data: preview copies (*.pages.dev) and local builds load no Google tags.
   var LIVE_HOSTS = ['asparagents.com'];
@@ -364,7 +380,7 @@
     document.head.appendChild(s);
   };
   var choice = read();
-  if (choice === 'granted') loadGtm();
+  if (choice === 'granted') { saveTouch(); loadGtm(); }
   else if (!choice && banner) banner.hidden = false;
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-consent]');
@@ -372,8 +388,9 @@
       var v = b.getAttribute('data-consent');
       write(v);
       if (banner) banner.hidden = true;
-      if (v === 'granted') loadGtm();
+      if (v === 'granted') { saveTouch(); loadGtm(); }
       else {
+        try { sessionStorage.removeItem(TOUCH); } catch (err) { /* storage blocked */ }
         // Withdrawing consent: remove Google Analytics cookies, then reload without GTM.
         document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); }).filter(function (n) { return /^_ga|^_gid|^_gcl/.test(n); }).forEach(function (n) {
           ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
@@ -383,6 +400,30 @@
     }
     if (e.target.closest('[data-consent-open]') && banner) banner.hidden = false;
   });
+
+  // WhatsApp: each tap gets a short code in the pre-filled message, "(ref AB3CD)", and the CRM remembers which
+  // page and source it stands for. When the chat reaches Firat he logs it in the CRM with the code, so the
+  // chat counts as a lead with its source (Firat 04.12.2026). No 0/O or 1/I/L, so codes are easy to read.
+  var WA_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a) return;
+    var code = '', b = new Uint8Array(5);
+    try { crypto.getRandomValues(b); } catch (err) { return; }
+    for (var i = 0; i < 5; i++) code += WA_CHARS[b[i] % WA_CHARS.length];
+    var u;
+    try { u = new URL(a.href); } catch (err) { return; }
+    var text = (u.searchParams.get('text') || '').replace(/\s*\(ref [A-Z0-9]{5}\)$/, '');
+    // encodeURIComponent, not searchParams: wa.me needs %20 for spaces, a "+" could show up in the message.
+    a.href = u.origin + u.pathname + '?text=' + encodeURIComponent((text ? text + ' ' : '') + '(ref ' + code + ')');
+    var t = window.agTouch();
+    var body = JSON.stringify({ code: code, page: location.pathname, landing: t.landing, referrer: t.referrer, utmSource: t.utmSource, utmMedium: t.utmMedium, utmCampaign: t.utmCampaign, fromAd: !!t.fromAd });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/wa', new Blob([body], { type: 'application/json' })))) {
+        fetch('/api/wa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
+      }
+    } catch (err) { /* the chat still opens */ }
+  }, true);
 
   // Voice message: MediaRecorder in the browser, max 2 minutes, kept in memory until the form is sent.
   // form.ajVoice() resolves to { audio: base64, type, seconds } or null. Nothing is requested from the
@@ -663,9 +704,12 @@
       if (data.need) { data.detail = data['detail_' + data.need] || ''; Object.keys(data).forEach(function (k) { if (k.indexOf('detail_') === 0) delete data[k]; }); }
       data.form = form.getAttribute('data-form');
       data.page = window.location.pathname;
-      // For the lead count on the Desk (no personal data): did the visitor arrive from an ad on this page, and from which site.
-      data.from_ad = /[?&](gclid|gbraid|wbraid)=/.test(window.location.search) ? 'yes' : '';
-      try { data.ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (err) { data.ref = ''; }
+      // The lead's source (Desk lead count and CRM): the first page of the visit when known, else this page.
+      var touch = window.agTouch();
+      data.landing = touch.landing;
+      data.utm_source = touch.utmSource; data.utm_medium = touch.utmMedium; data.utm_campaign = touch.utmCampaign;
+      data.from_ad = touch.fromAd ? 'yes' : '';
+      data.ref = touch.referrer;
       data.elapsed = Date.now() - started;
       btn.disabled = true;
       status.className = 'form-status';
