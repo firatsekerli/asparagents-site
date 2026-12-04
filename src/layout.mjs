@@ -99,7 +99,7 @@ export const checklist = (items, cls = '') => `<ul class="checklist${cls ? ` ${c
 export const cards = (items, { cols = 3, cls = '' } = {}) =>
   `<div class="cards c${cols}${cls ? ` ${cls}` : ''}">${items
     .map(
-      (it) => `<div class="card">
+      (it) => `<div class="card${it.cls ? ` ${it.cls}` : ''}">
     ${it.num ? `<span class="card-num" data-n="${it.num}" aria-hidden="true"></span>` : ''}
     ${it.icon ? `<span class="card-icon">${icon[it.icon] || it.icon}</span>` : ''}
     <h3 class="card-title">${it.href ? `<a href="${it.href}">${it.title}</a>` : it.title}</h3>
@@ -114,8 +114,12 @@ export const cards = (items, { cols = 3, cls = '' } = {}) =>
 export const steps = (items) => cards(items.map(([title, text], i) => ({ num: String(i + 1).padStart(2, '0'), title, text })), { cls: 'steps' });
 
 export const listedServices = services.filter((s) => s.listed !== false);
-export const serviceCards = (list = listedServices) =>
-  cards(list.map((s) => ({ icon: s.icon, title: s.card?.title || s.name, text: s.card?.text || s.strip, href: `/services/${s.slug}/`, linkText: `More about ${s.name}` })), { cols: 3, cls: 'services' });
+// White Label as the closing card when a service grid would otherwise end with an empty slot (Firat 05.12.2026).
+const whiteLabelCard = { cls: 'card-wl', icon: 'users', title: 'White Label &amp; Outsourcing', text: 'Websites, SEO, local SEO, AI visibility, social media and accessibility fixes for agencies and companies, <strong>under your brand</strong> if you want.', href: '/white-label/', linkText: 'More about white label work' };
+export const serviceCards = (list = listedServices) => {
+  const items = list.map((s) => ({ icon: s.icon, title: s.card?.title || s.name, text: s.card?.text || s.strip, href: `/services/${s.slug}/`, linkText: `More about ${s.linkName || s.name}` }));
+  return cards(items.length % 3 === 2 ? [...items, whiteLabelCard] : items, { cols: 3, cls: 'services' });
+};
 
 // Two columns: rounded image + text.
 export const twoCol = ({ media, html, reverse = false, cls = '' }) =>
