@@ -6,6 +6,7 @@
 - Never name partner agencies; white label work stays white label. References are only live sites Firat built directly.
 - Keep the asparagents look (asparagus green palette since 26.11.2026: dark green #1F2A22, green #4A6B35, pale green #E4ECDC, terracotta labels #A34A33, grey logo #646263, Arial). Do not copy the asparajans layout.
 - Check mobile screenshots after every style change before it goes live; Lighthouse accessibility and best practices stay 100.
+- Section backgrounds alternate (Firat 04.12.2026): never two white or two light sections in a row, because the same colour doubles the padding. Feature lists are shown as named tiles, not bullets in stretched columns.
 - Published content shows its sources and never names internal tools (OpenSEO, DataForSEO, Metricool, Claude, the Growth Sheet).
 - Branches content/, publish/, site/, tech-audit/ auto-merge after the checks; .github/, tools/ and build.mjs need Firat's "merge".
 - The WooCommerce shop (shop.asparagents.com) was retired on 04.12.2026: no shop, no payment pages; plugins are free on /plugins/ and payments are arranged by email (invoice with bank details or an iyzico link). The shop/ folder is history only.

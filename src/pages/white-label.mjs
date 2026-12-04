@@ -73,6 +73,7 @@ ${section({
   </div>`,
 })}
 ${section({
+  tone: 'light',
   body: twoCol({
     media: scrollShot('misbourne-design', 'Misbourne Design Associates website, home page'),
     reverse: true,
@@ -87,7 +88,7 @@ ${section({
   }),
 })}
 ${section({
-  tone: 'light',
+  tone: 'white',
   tag: 'Getting Started',
   title: 'Three Steps to [[Getting It Done]]',
   body: steps([

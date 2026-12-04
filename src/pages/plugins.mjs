@@ -23,13 +23,29 @@ const plugins = [
     ],
     howIntro: 'Send PDF runs alongside the Actions After Submission you already have. It does not change or replace any other email or notification action on the form.',
     settings: [
-      { icon: 'layers', title: 'PDF Content and Recipient Rules', list: ['Each rule has a field, a condition and a value, for example request_reason equals Service Call Request', 'Each rule has its own recipient and its own PDF content', 'PDF content is rich text with a field picker and an {all_fields} token', 'The first matching rule wins', 'A default recipient and default PDF content when no rule matches', 'A PDF title at the top, with field variables'] },
-      { icon: 'mail', title: 'Email Settings', list: ['Subject, from email, from name, reply to, CC and BCC, with field variables where they make sense', 'A short rich text summary in the email body; the full detail is in the PDF', 'Uploaded files attached as well, if you switch it on'] },
-      { icon: 'web', title: 'PDF Appearance', list: ['Optional logo in the PDF header; without one, the site name is shown', 'Brand colour as a hex code, for the header line and the title', 'Optional footer line; without one, the site name is used'] },
+      { icon: 'layers', title: 'Rules', summary: 'Decide who receives the PDF and what goes in it.', items: [
+        ['Field, condition, value', 'Each rule matches a form answer, for example request_reason equals Service Call Request.'],
+        ['Recipient and content', 'Every rule has its own recipient and its own PDF content.'],
+        ['Field picker', 'PDF content is rich text with a field picker and an {all_fields} token.'],
+        ['First match wins', 'Rules are checked in order, and the first one that matches decides.'],
+        ['Defaults', 'A default recipient and default PDF content when no rule matches.'],
+        ['PDF title', 'A heading at the top of the PDF, with field variables.'],
+      ] },
+      { icon: 'mail', title: 'Email', summary: 'A short email with the PDF attached, from the sender you choose.', items: [
+        ['Sender', 'Subject, from email, from name and reply to, with field variables where they make sense.'],
+        ['Copies', 'CC and BCC for anyone else who needs the PDF.'],
+        ['Summary', 'A short rich text summary in the email body; the full detail is in the PDF.'],
+        ['Uploads', 'Files the visitor uploaded can be attached as well.'],
+      ] },
+      { icon: 'web', title: 'PDF Appearance', summary: 'A PDF in your brand, without writing code.', items: [
+        ['Logo', 'An optional logo in the header; without one, the site name is shown.'],
+        ['Brand colour', 'A hex colour for the header line and the title.'],
+        ['Footer', 'An optional footer line; without one, the site name is used.'],
+      ] },
     ],
     // The rules below are an illustration of how rules work (the first one is the example on the plugin's own page).
     extra: section({
-      tone: 'light',
+      tone: 'white',
       body: twoCol({
         cls: 'form-right',
         html: `<p class="label">Per Condition</p><h2 class="h2">${tt('Different PDFs for [[Different Answers]]')}</h2>
@@ -64,15 +80,36 @@ const plugins = [
       ['Clean Up', 'Filter to only unused media, sort by usage and act on many images at once.'],
     ],
     settings: [
-      { icon: 'web', title: 'Instant Usage Detection', list: ['Which pages, templates and reusable parts use each image', 'Direct edit links to update or remove a reference', 'Works with Oxygen elements including galleries, backgrounds and dynamic data'] },
-      { icon: 'clock', title: 'Smart Caching', list: ['Results are cached, so they load quickly', 'Data older than 7 days is marked as stale', 'Batch processing in the background prevents timeouts'] },
-      { icon: 'seo', title: 'Three Kinds of Scan', list: ['Standard scan: direct media usage', 'Deep scan: thumbnail sizes, element CSS (Code Blocks, Advanced CSS), escaped URLs in JSON data, dynamic featured images in repeaters and cached CSS from Oxygen components', 'Custom fields scan: ACF repeaters and flexible content, Meta Box groups and cloneable fields, and image, gallery and file fields'] },
-      { icon: 'wrench', title: 'Filtering', list: ['An Only Unused filter to find orphaned media', 'A sortable usage column', 'Batch operations'] },
-      { icon: 'code', title: 'For Developers', list: ['Clean, modular and extensible code', 'A debug mode for troubleshooting', 'WP-CLI support is planned'] },
-      { icon: 'shield', title: 'Technical Details', list: ['WordPress 5.6+, PHP 7.4+, Oxygen Builder 3.0+', 'Minimal database impact: the cache uses post meta', 'Processes 100+ images in under 10 seconds', 'Works with Oxygen repeaters, dynamic data and conditions'] },
+      { icon: 'web', title: 'Usage Detection', summary: 'See every place an image is used.', items: [
+        ['Every place', 'The pages, templates and reusable parts that use each image.'],
+        ['Edit links', 'Direct links to update or remove a reference.'],
+        ['Oxygen elements', 'Galleries, backgrounds and dynamic data are included.'],
+      ] },
+      { icon: 'seo', title: 'Three Kinds of Scan', summary: 'From a quick check to a full search.', items: [
+        ['Standard scan', 'Direct media usage, found quickly.'],
+        ['Deep scan', 'Thumbnail sizes, element CSS (Code Blocks, Advanced CSS), escaped URLs in JSON data, dynamic featured images in repeaters and cached CSS from Oxygen components.'],
+        ['Custom fields scan', 'ACF repeaters and flexible content, Meta Box groups and cloneable fields, and image, gallery and file fields.'],
+      ] },
+      { icon: 'wrench', title: 'Clean Up', summary: 'Find what is not used and act on it.', items: [
+        ['Only Unused', 'A filter that shows orphaned media.'],
+        ['Usage column', 'Sort the media library by how often each image is used.'],
+        ['Batch operations', 'Work on many images at once.'],
+      ] },
+      { icon: 'clock', title: 'Speed', summary: 'Quick results, also on large media libraries.', items: [
+        ['Caching', 'Results are cached, so they load quickly.'],
+        ['Freshness', 'Data older than 7 days is marked as stale.'],
+        ['Background batches', 'Batch processing in the background prevents timeouts.'],
+        ['Performance', 'Processes 100+ images in under 10 seconds.'],
+      ] },
+      { icon: 'shield', title: 'Technical Details', summary: 'What it needs and how it is built.', items: [
+        ['Requirements', 'WordPress 5.6+, PHP 7.4+, Oxygen Builder 3.0+.'],
+        ['Database', 'Minimal impact: the cache uses post meta.'],
+        ['Compatibility', 'Works with Oxygen repeaters, dynamic data and conditions.'],
+        ['For developers', 'Clean, modular and extensible code and a debug mode. WP-CLI support is planned.'],
+      ] },
     ],
     extra: section({
-      tone: 'light',
+      tone: 'white',
       tag: 'Known Limitations',
       title: 'What It [[Does Not]] Detect',
       intro: '<p>The plugin scans the content Oxygen stores in the database (JSON data, cached CSS and templates). This keeps it fast and simple, and element-level CSS (Code Blocks, Advanced CSS) is fully supported. It does not detect:</p>',
@@ -88,7 +125,7 @@ const plugins = [
 
 const url = (p) => `/plugins/${p.slug}/`;
 // Feature groups: equal columns, equal heights, plain text lists (Firat 04.12.2026: the card checklists looked bad).
-const featGrid = (groups) => `<div class="feat-grid">${groups.map((g) => `<div class="feat-box"><span class="card-icon">${icon[g.icon] || ''}</span><h3 class="card-title">${g.title}</h3><ul>${g.list.map((t) => `<li>${t}</li>`).join('')}</ul></div>`).join('')}</div>`;
+const featGrid = (groups) => `<div class="feat-rows">${groups.map((g) => `<div class="feat-row"><div class="feat-head"><span class="card-icon">${icon[g.icon] || ''}</span><h3 class="card-title">${g.title}</h3><p>${g.summary}</p></div><dl class="feat-items">${g.items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>`).join('')}</div>`;
 const crumbs = [{ name: 'Free Plugins & Tools', path: '/plugins/' }];
 
 const hub = {
@@ -141,6 +178,7 @@ ${section({ tone: 'light', tag: 'Features', title: p.featuresTitle || 'What You 
 ${p.extra || ''}
 ${section({
   id: 'get',
+  tone: 'light',
   body: twoCol({
     html: `<p class="label">Free</p><h2 class="h2">${tt(`Get the [[Plugin]]`)}</h2>
     <p>${p.name} is free. Send the form and we email you the plugin.</p>
