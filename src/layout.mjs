@@ -295,6 +295,27 @@ export const formBlock = ({ heading = 'Send Us a Message' } = {}) => {
 </form>`;
 };
 
+// Request form for a free plugin (Firat 04.12.2026: the plugins moved off the shop; a visitor asks for the plugin
+// and Firat sends it by email, so every request reaches him and is counted with its source). The plugin name goes
+// in "need" so it shows in the email subject and in the CRM.
+export const pluginForm = (plugin) => {
+  const f = (lab, input, wide = false) => `<label class="field${wide ? ' wide' : ''}"><span>${lab}</span>${input}</label>`;
+  return `<form class="form" data-form="plugin" novalidate>
+  <h2 class="form-title">Get ${esc(plugin)}</h2>
+  <input type="hidden" name="need" value="${esc(plugin)}">
+  <div class="form-grid">
+    ${f(`Full Name ${req}`, '<input type="text" name="name" autocomplete="name" placeholder="Your full name" required>')}
+    ${f(`Email ${req}`, '<input type="email" name="email" autocomplete="email" placeholder="Where we send the plugin" required>')}
+    ${f('Website (optional)', '<input type="text" name="website" autocomplete="url" placeholder="The site you will use it on">', true)}
+    ${f('Anything we should know? (optional)', '<textarea name="message" rows="3" placeholder="For example, what you want to use it for"></textarea>', true)}
+  </div>
+  <label class="hp" aria-hidden="true">Leave this field empty<input type="text" name="fax" tabindex="-1" autocomplete="off"></label>
+  <label class="check"><input type="checkbox" name="privacy" value="1" required><span>I have read the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>. ${req}</span></label>
+  <button class="btn" type="submit">Send Me the Plugin</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>`;
+};
+
 // Multi-step quote form for the landing pages (Firat 24.11.2026: "people are too lazy to fill the forms"; keep the
 // voice message; "the data is very important, count everything"). Taps first, contact details last. Every step is
 // pushed to the dataLayer (event lead_form) and to Microsoft Clarity when it is loaded; a sent form still pushes
@@ -408,7 +429,7 @@ ${contact ? ctaBand() : ''}
         <li><a href="${site.phoneHref}">${icon.phone}<span>${site.phone}</span></a></li>
         <li><span>${icon.clock}<span>Usually replies within minutes</span></span></li>
       </ul>
-      <span class="btn btn-sm">Free Plugins &amp; Tools</span>
+      <a class="btn btn-sm" href="/plugins/">Free Plugins &amp; Tools</a>
     </div>
   </div>
   <div class="footer-bottom"><div class="wrap footer-bottom-in">

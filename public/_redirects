@@ -13,13 +13,15 @@
 /checkout               https://shop.asparagents.com/checkout/ 301
 /my-account/*           https://shop.asparagents.com/my-account/:splat 301
 /my-account             https://shop.asparagents.com/my-account/ 301
+/product/breakdance-form-send-pdf/*      /plugins/breakdance-form-send-pdf/ 301
+/product/breakdance-form-send-pdf        /plugins/breakdance-form-send-pdf/ 301
+/product/oxygen-media-usage-tracker-pro/* /plugins/oxygen-media-usage-tracker-pro/ 301
+/product/oxygen-media-usage-tracker-pro   /plugins/oxygen-media-usage-tracker-pro/ 301
 /product/*              https://shop.asparagents.com/product/:splat 301
 /product-category/*     https://shop.asparagents.com/product-category/:splat 301
 # Terms and Conditions, Delivery and Refund and the Distance Selling Contract are pages of this site again (Session 10).
 
-# The Plugins page was removed (Session 10, plugins and licences are no longer sold).
-/plugins/*              /services/ 301
-/plugins                /services/ 301
+# The free plugins live on /plugins/ again (04.12.2026, moved from shop.asparagents.com; no licences or payments).
 
 # Old WordPress URLs on the new site
 /how-to-create-user-account-on-wordpress/ /blog/ 301
