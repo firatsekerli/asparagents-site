@@ -727,6 +727,8 @@
             status.textContent = L('Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.', 'Thank you, your message has reached us. We will get back to you as soon as possible.');
             // Not "form_submit": Google's automatic form tracking uses that name too, so one form was counted 3 times (04.12.2026).
             window.dataLayer = window.dataLayer || [];
+            // Free plugin requests are not leads (Firat 04.12.2026): their own GA event, no Google Ads conversion.
+            if (data.form === 'plugin') { window.dataLayer.push({ event: 'plugin_request', plugin_name: data.need || '' }); return; }
             var sent = { event: 'form_sent', form_name: data.form, voice_message: data.audio ? 'yes' : 'no', form_need: data.need || '', form_detail: data.detail || '', form_timing: data.timing || '' };
             // Enhanced conversions, set by hand (Firat 04.12.2026): GA's automatic detection of email addresses sent each
             // lead twice. Only with cookie consent (GTM runs only then); Google hashes these in the browser.

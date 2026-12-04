@@ -769,3 +769,22 @@ ul { margin: 0 0 16px; }
 .sf-note textarea:focus { border-color: var(--blue); outline: 2px solid var(--blue-soft); }
 .step-form .sf-step > .sf-sub { margin: -6px 0 12px; }
 .step-form .sf-note.wide { grid-column: 1 / -1; }
+
+/* Free plugin pages (04.12.2026): feature lists read as plain text, the request form sits in the right column on
+   every screen size after the text, and the example rules of Breakdance Form Send PDF. */
+.feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.feat-box { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 32px; box-shadow: var(--shadow); }
+.feat-box .card-title { margin: 18px 0 14px; }
+.feat-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.55; }
+.feat-box li { position: relative; padding-left: 22px; }
+.feat-box li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+@media (max-width: 980px) { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .feat-grid { grid-template-columns: minmax(0, 1fr); } }
+.two.form-right .two-media { order: 2; }
+.rule-demo { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; box-shadow: var(--shadow); }
+.rule-demo-title { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.rule-demo ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rule-demo li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--light, #f7f9f5); border-left: 4px solid var(--blue); font-size: 15px; }
+.rule-demo li:last-child { border-left-color: var(--muted); }
+.rule-n { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); }
+.rule-to { color: var(--muted); }
