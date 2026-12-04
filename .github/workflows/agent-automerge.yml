@@ -71,16 +71,34 @@ jobs:
           exit 1
 
       - name: Lighthouse on the preview
+        env:
+          # Preview copies are behind Cloudflare Access (only Firat can open them). This service token lets the
+          # check open them too. Both are GitHub secrets that Firat set; the values are never printed.
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           paths="/ /services/"
           for f in $(grep -E '^content/articles/[a-z0-9-]+/post\.json$' changed.txt | cut -d/ -f3); do paths="$paths /$f/"; done
           paths=$(echo $paths | tr ' ' '\n' | awk '!seen[$0]++' | head -6 | tr '\n' ' ')
           echo "Testing: $paths on $PREVIEW_URL"
+          access=""
+          if [ -n "$CF_ACCESS_CLIENT_ID" ] && [ -n "$CF_ACCESS_CLIENT_SECRET" ]; then
+            node -e "require('fs').writeFileSync('${RUNNER_TEMP}/access-headers.json', JSON.stringify({'CF-Access-Client-Id': process.env.CF_ACCESS_CLIENT_ID, 'CF-Access-Client-Secret': process.env.CF_ACCESS_CLIENT_SECRET}))"
+            access="--extra-headers=${RUNNER_TEMP}/access-headers.json"
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" "$PREVIEW_URL/")
+          else
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$PREVIEW_URL/")
+          fi
+          echo "Preview answers with HTTP $code"
+          if [ "$code" != "200" ]; then
+            gh pr comment "$PR" --repo "$REPO" --body "Agent auto-merge: not merged because the preview could not be opened (HTTP $code). If previews are behind Cloudflare Access, check the GitHub secrets CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET."
+            exit 1
+          fi
           npm i -g lighthouse@12 >/dev/null 2>&1
           fail=""
           for p in $paths; do
             for preset in mobile desktop; do
-              flags="--quiet --output=json --output-path=lh.json --only-categories=performance,accessibility,best-practices --chrome-flags=--headless=new"
+              flags="--quiet --output=json --output-path=lh.json --only-categories=performance,accessibility,best-practices --chrome-flags=--headless=new $access"
               [ "$preset" = desktop ] && flags="$flags --preset=desktop"
               ok=0
               for attempt in 1 2 3; do
