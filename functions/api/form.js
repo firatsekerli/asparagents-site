@@ -10,7 +10,7 @@
 // so the asparagents Desk counts every form lead, also from visitors who declined cookies (Firat 27.11.2026).
 // CRM            Service Binding to the asparagents CRM Worker (entrypoint SiteLeads), production only. After the email
 //                to Firat is sent, the lead goes to the CRM with its source (page, first page of the visit, referrer,
-//                utm tags, ad click), counted once (Firat 04.12.2026). Without the binding nothing else changes.
+//                utm tags, ad click), counted once (Firat 04.12.2026), without personal details (05.12.2026). Without the binding nothing else changes.
 // Until RESEND_API_KEY is set the endpoint answers 503 and the page tells the visitor to email or WhatsApp instead.
 // Abuse protection: origin/size checks and spam filters below, plus a Cloudflare rate-limiting rule on
 // POST /api/form (Security > WAF > Rate limiting rules) that blocks an IP sending too many requests.
@@ -186,12 +186,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
           utmMedium: clean(data.utm_medium, 100),
           utmCampaign: clean(data.utm_campaign, 150),
           fromAd: data.from_ad === 'yes',
-          name: v.name,
-          email: hasEmail ? v.email : '',
-          phone: v.phone,
-          company: v.company,
+          // No personal details go to the CRM (Firat 05.12.2026): only the source and the service chosen.
           need: [v.need, v.detail].filter(Boolean).join(', '),
-          message: v.message.slice(0, 1000),
           voice: !voice.none,
         }),
       )
