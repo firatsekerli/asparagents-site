@@ -790,8 +790,10 @@ ul { margin: 0 0 16px; }
 .two.form-right .two-media { order: 2; }
 .rule-demo { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; box-shadow: var(--shadow); }
 .rule-demo-title { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.rule-demo ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rule-demo ol, .rule-demo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .rule-demo li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--light, #f7f9f5); border-left: 4px solid var(--blue); font-size: 15px; }
 .rule-demo li:last-child { border-left-color: var(--muted); }
 .rule-n { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); }
 .rule-to { color: var(--muted); }
+.rule-demo.limits li { border-left-color: var(--muted); }
+.rule-demo.limits .rule-n { color: var(--navy); }
