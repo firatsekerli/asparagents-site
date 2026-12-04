@@ -11,7 +11,7 @@ export const plans = [
     sub: 'One issue, fixed',
     usd: 27,
     items: ['You describe one issue, in writing or with a short video', 'We back up your site before we change anything', 'We record our screen while we fix it', 'You pay after the fix, when you are happy'],
-    cta: ['Buy in the Shop', `${site.shop}product/one-time-wordpress-support/`],
+    cta: ['Request a Fix', '/contact/'],
   },
   {
     id: 'wordpress-website',

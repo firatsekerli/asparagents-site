@@ -1,24 +1,27 @@
-# asparagents.com: the WooCommerce shop moved to shop.asparagents.com (same WordPress, same paths).
+# asparagents.com: the WooCommerce shop moved to shop.asparagents.com, which is being retired (Firat 04.12.2026).
+# Shop pages now go to the matching page here; wp-admin, wp-json and the rest still reach the shop until it is closed.
 # 308 keeps the request method (POST stays POST), which plugin licence checks and API calls need.
 /wp-json/*              https://shop.asparagents.com/wp-json/:splat 308
 /wp-admin/*             https://shop.asparagents.com/wp-admin/:splat 308
 /wp-login.php           https://shop.asparagents.com/wp-login.php 308
 /wp-content/*           https://shop.asparagents.com/wp-content/:splat 301
 /xmlrpc.php             https://shop.asparagents.com/xmlrpc.php 308
-/shop/*                 https://shop.asparagents.com/shop/:splat 301
-/shop                   https://shop.asparagents.com/shop/ 301
-/cart/*                 https://shop.asparagents.com/cart/:splat 301
-/cart                   https://shop.asparagents.com/cart/ 301
-/checkout/*             https://shop.asparagents.com/checkout/:splat 301
-/checkout               https://shop.asparagents.com/checkout/ 301
+/shop/*                 /plugins/ 301
+/shop                   /plugins/ 301
+/cart/*                 /contact/ 301
+/cart                   /contact/ 301
+/checkout/*             /contact/ 301
+/checkout               /contact/ 301
 /my-account/*           https://shop.asparagents.com/my-account/:splat 301
 /my-account             https://shop.asparagents.com/my-account/ 301
 /product/breakdance-form-send-pdf/*      /plugins/breakdance-form-send-pdf/ 301
 /product/breakdance-form-send-pdf        /plugins/breakdance-form-send-pdf/ 301
 /product/oxygen-media-usage-tracker-pro/* /plugins/oxygen-media-usage-tracker-pro/ 301
 /product/oxygen-media-usage-tracker-pro   /plugins/oxygen-media-usage-tracker-pro/ 301
-/product/*              https://shop.asparagents.com/product/:splat 301
-/product-category/*     https://shop.asparagents.com/product-category/:splat 301
+/product/one-time-wordpress-support/* /services/wordpress-support/ 301
+/product/one-time-wordpress-support  /services/wordpress-support/ 301
+/product/*              /plugins/ 301
+/product-category/*     /plugins/ 301
 # Terms and Conditions, Delivery and Refund and the Distance Selling Contract are pages of this site again (Session 10).
 
 # The free plugins live on /plugins/ again (04.12.2026, moved from shop.asparagents.com; no licences or payments).
@@ -33,4 +36,4 @@
 /wp-sitemap.xml         /sitemap.xml 301
 /page-sitemap.xml       /sitemap.xml 301
 /post-sitemap.xml       /sitemap.xml 301
-/product-sitemap.xml    https://shop.asparagents.com/sitemap.xml 301
+/product-sitemap.xml    /sitemap.xml 301

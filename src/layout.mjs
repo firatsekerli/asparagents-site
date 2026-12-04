@@ -396,7 +396,7 @@ const header = (path) => `
   <a class="logo" href="/">${logo(104, 60, 'asparagents home page')}</a>
   <nav id="site-menu" class="site-menu" aria-label="Main menu">
     <ul>${menu.map((m) => `<li><a href="${m.href}">${m.label}</a></li>`).join('')}</ul>
-    <div class="menu-btns">${button('/contact/', 'Contact', 'sm')}${button(site.shop, 'Shop', 'sm soft')}</div>
+    <div class="menu-btns">${button('/contact/', 'Contact', 'sm')}${button('/plugins/', 'Free Plugins', 'sm soft')}</div>
   </nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="sr">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div></header>`;

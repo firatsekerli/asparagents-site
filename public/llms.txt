@@ -45,7 +45,7 @@
 - [About asparagents and Fırat Şekerli](https://asparagents.com/about-us/)
 - [Blog](https://asparagents.com/blog/): guides on WordPress, SEO, local SEO, GEO and white label work
 - [Contact](https://asparagents.com/contact/): info@asparagents.com, WhatsApp +90 533 631 19 07
-- [Shop](https://shop.asparagents.com/): one-time WordPress support
+- [Free Plugins & Tools](https://asparagents.com/plugins/): free WordPress plugins for Breakdance and Oxygen
 
 ## Turkish studio
 
