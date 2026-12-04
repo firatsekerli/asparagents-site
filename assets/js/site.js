@@ -681,8 +681,9 @@
             form.reset();
             status.className = 'form-status ok';
             status.textContent = L('Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.', 'Thank you, your message has reached us. We will get back to you as soon as possible.');
+            // Not "form_submit": Google's automatic form tracking uses that name too, so one form was counted 3 times (04.12.2026).
             window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ event: 'form_submit', form_name: data.form, voice_message: data.audio ? 'yes' : 'no', form_need: data.need || '', form_detail: data.detail || '', form_timing: data.timing || '' });
+            window.dataLayer.push({ event: 'form_sent', form_name: data.form, voice_message: data.audio ? 'yes' : 'no', form_need: data.need || '', form_detail: data.detail || '', form_timing: data.timing || '' });
             if (form.sfTrack) {
               form.sfTrack('submit', { form_need: data.need || '', form_detail: data.detail || '', form_timing: data.timing || '', voice_message: data.audio ? 'yes' : 'no' });
               Array.prototype.forEach.call(form.querySelectorAll('.sf-step, .sf-top, .sf-nav'), function (el) { el.hidden = true; });

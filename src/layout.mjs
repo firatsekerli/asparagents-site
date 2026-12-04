@@ -298,7 +298,7 @@ export const formBlock = ({ heading = 'Send Us a Message' } = {}) => {
 // Multi-step quote form for the landing pages (Firat 24.11.2026: "people are too lazy to fill the forms"; keep the
 // voice message; "the data is very important, count everything"). Taps first, contact details last. Every step is
 // pushed to the dataLayer (event lead_form) and to Microsoft Clarity when it is loaded; a sent form still pushes
-// form_submit for the Google Ads conversion. `preset` answers step 1 when the page already says what the visitor
+// form_sent (only after the email reached Firat) for GA and the Google Ads conversion. `preset` answers step 1 when the page already says what the visitor
 // wants (a trade page means a new website), so they start at step 2 and can go back.
 const opt = (name, value, label) => `<label class="sf-opt"><input type="radio" name="${name}" value="${value}"><span>${label}</span></label>`;
 export const STEP_NEEDS = [
