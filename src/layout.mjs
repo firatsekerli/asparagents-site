@@ -408,7 +408,7 @@ ${contact ? ctaBand() : ''}
         <li><a href="${site.phoneHref}">${icon.phone}<span>${site.phone}</span></a></li>
         <li><span>${icon.clock}<span>Usually replies within minutes</span></span></li>
       </ul>
-      ${button(site.shop, 'Visit the Shop', 'sm')}
+      <span class="btn btn-sm">Free Plugins &amp; Tools</span>
     </div>
   </div>
   <div class="footer-bottom"><div class="wrap footer-bottom-in">
