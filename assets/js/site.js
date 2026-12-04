@@ -401,12 +401,12 @@
     if (e.target.closest('[data-consent-open]') && banner) banner.hidden = false;
   });
 
-  // WhatsApp: each tap gets a short code in the pre-filled message, "(ref AB3CD)", and the CRM remembers which
+  // WhatsApp (Firat's own number only): each tap gets a short code in the pre-filled message, "(ref AB3CD)", and the CRM remembers which
   // page and source it stands for. When the chat reaches Firat he logs it in the CRM with the code, so the
   // chat counts as a lead with its source (Firat 04.12.2026). No 0/O or 1/I/L, so codes are easy to read.
   var WA_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/905336311907"]');
     if (!a) return;
     var code = '', b = new Uint8Array(5);
     try { crypto.getRandomValues(b); } catch (err) { return; }
