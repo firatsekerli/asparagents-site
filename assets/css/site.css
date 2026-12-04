@@ -797,3 +797,10 @@ ul { margin: 0 0 16px; }
 .rule-to { color: var(--muted); }
 .rule-demo.limits li { border-left-color: var(--muted); }
 .rule-demo.limits .rule-n { color: var(--navy); }
+/* Prices page, monthly plans (Firat 05.12.2026): two narrower columns, the bundle note sits at the bottom of each
+   card just above the button, so both notes line up. */
+.prices.two { grid-template-columns: repeat(2, minmax(0, 520px)); }
+.price-note small { white-space: nowrap; }
+.price-card .price-note { margin-top: auto; margin-bottom: 20px; }
+.price-card .price-note + .btns { margin-top: 0; }
+@media (max-width: 760px) { .prices.two { grid-template-columns: minmax(0, 1fr); } }
