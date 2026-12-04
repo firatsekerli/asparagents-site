@@ -27,7 +27,6 @@ export const alsoIn = {
   price: [
     'Google Ads: the Tradesmen, Plumbers and Electricians ads show the WordPress Website price in a headline and description 2 (£547 today)',
     'Google Ads: the WordPress Help and Website Help ads show the one-time fix price ("From £27")',
-    'shop.asparagents.com: product One-Time WordPress Support (id 25) must match the One-Time WordPress Support price',
     'Meta ads plan for Ireland (draft, not live): the Business Website price',
   ],
   'reply-time': ['Google Ads callout "Fast Replies" and headline "Usually Reply Within Minutes"'],

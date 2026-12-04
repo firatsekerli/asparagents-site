@@ -2,24 +2,24 @@ import { site, pageHead } from '../layout.mjs';
 const splitHero = ({ tag, title, intro, actions }) => pageHead({ tag, title, intro, actions });
 
 // Privacy Policy and Cookie Policy for the static asparagents.com. They keep the URLs of the WordPress pages
-// (/privacy-policy/, /cookie-policy-eu/). The shop (shop.asparagents.com) keeps its own policies for orders,
-// accounts and payments. DRAFT for Firat's review (20.11.2026): adapted from the asparajans.com texts and the old
+// (/privacy-policy/, /cookie-policy-eu/). 04.12.2026: the shop (shop.asparagents.com) is retired and the CRM's
+// payment links are gone; payment details come in the invoice email (bank transfer or an iyzico link). DRAFT for Firat's review (20.11.2026): adapted from the asparajans.com texts and the old
 // asparagents pages; processors and retention periods are the ones already confirmed for asparajans.com.
 const media = '';
 const updated = '24 November 2026';
 // Session 10 (29.11.2026): the Privacy Policy now also covers the shop's request forms and payment pages and the
 // customer records (Cloudflare, Turnstile, Resend, iyzico for card payments, Akbank, Gmail backups, business contacts from public sources). DRAFT for Firat.
-const privacyUpdated = '29 November 2026';
+const privacyUpdated = '4 December 2026';
 
 const privacy = {
   path: '/privacy-policy/',
   title: 'Privacy Policy | asparagents',
-  description: 'How asparagents handles the personal data of visitors, of people who send a request or pay through our shop, and of our customers, and the rights you have under the GDPR, the UK GDPR, the KVKK and the CCPA.',
+  description: 'How asparagents handles the personal data of visitors, of people who send us a request, and of our customers, and the rights you have under the GDPR, the UK GDPR, the KVKK and the CCPA.',
   crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy/' }],
   body: `
-${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `<p>How we handle the personal data of visitors of asparagents.com, of people who send us a request or pay through our shop, and of our customers.</p><p>Data controller: ${site.legalName}</p>`, actions: `<div class="btns"><a class="btn" href="mailto:${site.email}">Privacy Request</a></div>`, media })}
+${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `<p>How we handle the personal data of visitors of asparagents.com, of people who send us a request, and of our customers.</p><p>Data controller: ${site.legalName}</p>`, actions: `<div class="btns"><a class="btn" href="mailto:${site.email}">Privacy Request</a></div>`, media })}
 <section class="sec"><div class="wrap prose">
-<p>This Privacy Policy explains how ${site.legalName}, who runs asparagents (“we”), handles personal data on asparagents.com, in the request forms and payment pages of our <a href="${site.shop}">shop</a>, and in the customer records we keep.</p>
+<p>This Privacy Policy explains how ${site.legalName}, who runs asparagents (“we”), handles personal data on asparagents.com and its request forms, and in the customer records we keep.</p>
 
 <h2>Who we are</h2>
 <p>Name: ${site.legalName}<br>Address: ${site.address.text}<br>Email: <a href="mailto:${site.email}">${site.email}</a><br>WhatsApp: ${site.phone}</p>
@@ -28,7 +28,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 <ul>
   <li>Contact details: your name, email address and, if you give them, your phone number and company name.</li>
   <li>Your request: the written or voice message you send through the contact form, by email or on WhatsApp.</li>
-  <li>Shop request forms (One-Time WordPress Support and the free small fix): your name, email address, business name, website address, country and the description of the issue.</li>
+  <li>Request forms (quotes, One-Time WordPress Support, the free small fix and free plugins): your name, email address and what you need, and, if you give them, your phone number, business name and website address.</li>
   <li>Payments: what you pay for, the amount, the currency, the payment method you choose and when you pay. For a bank transfer we see the payer’s name, the amount and the reference on our bank statement. If you pay by card, you enter your card details on the payment form of our payment provider iyzico; we receive only the result and a transaction reference, never your card number.</li>
   <li>Customer records: your company’s name, its contacts, the tax details for invoices (legal name, address and tax ID), and your quotes, payments, invoices and the emails we send you.</li>
   <li>Business contact details from public sources: to tell businesses about our services, we collect business contact details, such as the business name, website, business email address and phone number and the name and role of the person who runs it, from public sources such as the business’s own website and public business directories.</li>
@@ -39,20 +39,20 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 <h2>Why we use it and on what basis</h2>
 <ul>
   <li>To answer your message and prepare a quote, and to perform our services: steps you asked for before a contract, and the contract itself.</li>
-  <li>To send you quotes, payment links, payment reminders and payment confirmations, and to take your payment: the contract.</li>
+  <li>To send you quotes and invoices, which include how to pay, and to take your payment: the contract.</li>
   <li>To contact businesses about our services, with business contact details from public sources: our legitimate interest. You can object at any time by replying to our message or by email to <a href="mailto:${site.email}">${site.email}</a>; we then note your objection and do not contact you again.</li>
-  <li>To protect our forms from spam: our legitimate interest. Our shop forms use Cloudflare Turnstile, which checks signals from your browser and your IP address to tell people from bots, and a hidden field that only bots fill in.</li>
+  <li>To protect our forms from spam: our legitimate interest. Our forms use a hidden field that only bots fill in and a check on how quickly a form is sent, and our hosting provider limits how many forms one IP address can send.</li>
   <li>To keep the website secure and prevent misuse: our legitimate interest.</li>
   <li>To measure visits and the effect of our ads: your consent, which you can withdraw at any time through “Cookie Settings”.</li>
-  <li>To check which of our Google ads led to an enquiry or a purchase (enhanced conversions): your consent to advertising cookies. If you have given it and you send a form or place an order, your email address, phone number, name and address are converted in your browser into a one-way code (SHA-256 hashing) before they are sent to Google. Google uses the code only to match the enquiry to an ad click and does not receive the readable details from this measurement. Without your consent nothing is sent.</li>
+  <li>To check which of our Google ads led to an enquiry (enhanced conversions): your consent to advertising cookies. If you have given it and you send a form, your email address and phone number are converted in your browser into a one-way code (SHA-256 hashing) before they are sent to Google. Google uses the code only to match the enquiry to an ad click and does not receive the readable details from this measurement. Without your consent nothing is sent.</li>
   <li>To meet legal obligations, such as issuing and keeping invoices.</li>
 </ul>
 
 <h2>Who receives it</h2>
 <ul>
-  <li>Hosting, security, our customer records and the Turnstile spam check: Cloudflare, Inc. Our website, shop and customer database run on Cloudflare.</li>
+  <li>Hosting, security and our customer records: Cloudflare, Inc. Our website and customer database run on Cloudflare.</li>
   <li>Email: Uzman Posta (our mailbox provider).</li>
-  <li>Delivery of our emails (form confirmations, payment links, reminders and payment confirmations): Resend, Inc. (USA).</li>
+  <li>Delivery of the emails our website and customer records send, such as form messages and invoices: Resend, Inc. (USA).</li>
   <li>Card payments, if you pay by card: iyzico Ödeme Hizmetleri A.Ş. (Türkiye).</li>
   <li>Bank transfers: our bank, Akbank T.A.Ş. (Türkiye).</li>
   <li>Backup copies of our customer records: Google LLC (Gmail).</li>
@@ -67,7 +67,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: 'Privacy [[Policy]]', intro: `
 <ul>
   <li>Messages and correspondence: 2 years from the last contact. If your request becomes a contract, it is kept with the contract records.</li>
   <li>Contracts, quotes, payment records and invoices: as long as the law requires (up to 10 years).</li>
-  <li>Shop requests: like messages, 2 years from the last contact, or with the contract records if the request becomes an order.</li>
+  <li>Requests sent through our forms: like messages, 2 years from the last contact, or with the contract records if the request becomes an order.</li>
   <li>Business contact details from public sources: 2 years from the last contact, unless the business becomes our client. If you object, we keep only what we need to make sure we do not contact you again.</li>
   <li>Session recordings in Microsoft Clarity: 30 days.</li>
   <li>Analytics data: at most 14 months in Google Analytics. For cookie durations see the <a href="/cookie-policy-eu/">Cookie Policy</a>.</li>
@@ -95,7 +95,7 @@ const cookies = {
   body: `
 ${splitHero({ tag: 'Legal', compact: true, title: '[[Cookie]] Policy', intro: '<p>Which cookies we use on asparagents.com, why, and how you can change your choice. Analytics and advertising cookies are used only if you accept them.</p>', actions: '<div class="btns"><button type="button" class="btn" data-consent-open>Cookie Settings</button></div>', media })}
 <section class="sec"><div class="wrap prose">
-<p>This Cookie Policy explains how asparagents (asparagents.com), run by ${site.legalName}, uses cookies and similar technologies, and how you can control them. Our shop at <a href="${site.shop}">shop.asparagents.com</a> uses its own cookies for the cart, accounts and payments; see its cookie policy.</p>
+<p>This Cookie Policy explains how asparagents (asparagents.com), run by ${site.legalName}, uses cookies and similar technologies, and how you can control them.</p>
 
 <h2>What cookies are</h2>
 <p>Cookies are small text files a website stores in your browser. They help the site work, remember your choices and, if you agree, measure how the site is used.</p>

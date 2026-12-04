@@ -1,4 +1,4 @@
-import { site, pageHead, section, cards, steps, checklist, twoCol, ctaRow, pluginForm, orgId, tt } from '../layout.mjs';
+import { site, pageHead, section, cards, steps, checklist, twoCol, ctaRow, buttons, pluginForm, orgId, tt } from '../layout.mjs';
 
 // Free Plugins & Tools (/plugins/) and one page per plugin (Firat 04.12.2026: shop.asparagents.com is retired, both
 // plugins are free, and a visitor asks for a plugin with the form, then Firat emails it). Every fact below comes from
@@ -91,7 +91,8 @@ ${section({
   tone: 'light',
   tag: 'Tools',
   title: 'Try Our [[Tool Demos]]',
-  intro: '<p>Quote, booking, estimate and document tools built around how a business works, inside its website. <a href="/industries/">Try the demos for your industry</a>, free and with sample data.</p>',
+  intro: '<p>Quote, booking, estimate and document tools built around how a business works, inside its website. Try them for your industry, free and with sample data.</p>',
+  body: buttons(['/industries/', 'Try the Demos'], ['/contact/', 'Ask for a Tool', 'soft']),
 })}
 `,
 };
