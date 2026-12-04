@@ -145,7 +145,7 @@ ul { margin: 0 0 16px; }
 .card p:last-child { margin-bottom: 0; }
 .card-icon { display: inline-flex; width: 52px; height: 52px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); align-items: center; justify-content: center; margin-bottom: 20px; }
 .card-link { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--blue); text-decoration: none; }
-.card-link::after { content: " →"; }
+.card-link::after { content: "\00a0→"; } /* no-break space: the arrow never goes to a line of its own */
 /* Links only as wide as their text (Firat 22.11.2026), also inside grid and flex cards */
 .card > .card-link, .post-card .card-link { justify-self: start; align-self: flex-start; width: auto; }
 .services .card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; border-top: 4px solid transparent; }
@@ -804,3 +804,9 @@ ul { margin: 0 0 16px; }
 .price-card .price-note { margin-top: auto; margin-bottom: 20px; }
 .price-card .price-note + .btns { margin-top: 0; }
 @media (max-width: 760px) { .prices.two { grid-template-columns: minmax(0, 1fr); } }
+/* White Label card in the service grids (Firat 05.12.2026): dark green, so it reads as a different kind of offer. */
+.cards .card.card-wl, .tone-white .cards .card.card-wl { background: #23321f; color: #eaf0e3; border-color: #23321f; box-shadow: var(--shadow); }
+.card.card-wl .card-title, .card.card-wl .card-title a { color: #fff; }
+.card.card-wl .card-icon { background: rgba(255, 255, 255, 0.12); color: #d3e6bc; }
+.card.card-wl strong { color: #fff; }
+.card.card-wl .card-link { color: #d3e6bc; }

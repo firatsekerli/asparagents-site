@@ -85,6 +85,7 @@ export const services = [
   {
     slug: 'social-media-management',
     name: 'Social Media Management',
+    linkName: 'Social Media', // card links: short enough for one line (Firat 05.12.2026)
     lines: ['Social Media', 'Management'],
     label: 'Social',
     icon: 'social',
