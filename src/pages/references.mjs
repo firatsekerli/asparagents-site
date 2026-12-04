@@ -51,7 +51,7 @@ const listPage = {
 ${pageHead({ tag: 'References', title: 'Websites and Tools [[We Built]]', intro: 'Live websites we built directly for businesses. Most of our work for agencies is white label and carries their names, so it is not listed here. <a href="/contact/">Contact us</a> to see more examples privately.', actions: ctaRow() })}
 ${section({ body: refGrid(references.slice(0, 5), { h: 'h2' }) })}
 ${section({ tone: 'light', tag: 'Portfolio', title: 'More Websites [[We Built]]', intro: 'Corporate websites, online shops and personal sites. Open any project to see what we built.', body: refCards(references.slice(5)) })}
-${worldBand('light')}
+${worldBand('white')}
 `,
 };
 

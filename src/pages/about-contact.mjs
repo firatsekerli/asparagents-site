@@ -59,7 +59,7 @@ ${section({
     ['We Do the Work and Report', 'The same person does the work, checks with you at each stage, tests it with you before it goes live and tells you what changed in plain language.'],
   ]),
 })}
-${worldBand()}
+${worldBand('light')}
 `,
 };
 

@@ -12,7 +12,7 @@ export default (() => {
     freeOfferFaq,
     { q: 'Is VAT added to your prices?', a: '<p>No. We invoice from Türkiye and add no VAT, so the price shown is the amount on your invoice.</p>' },
     { q: 'Which currency do you use?', a: '<p><span class="cur-note">All prices are in US dollars. In the UK one-time prices are charged in pounds sterling, and in the euro countries all prices are charged in euros, with the same numbers. Everywhere else, including Canada, Australia and New Zealand, we charge in US dollars.</span></p>' },
-  ]);
+  ], { tone: 'white' });
   const list = allPlans();
   return {
     path: '/prices/',

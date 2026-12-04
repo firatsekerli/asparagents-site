@@ -25,7 +25,7 @@ const agencyGuides = {
 const servicePage = ({ slug, title, description, h1, intro, includes, includesIntro = '', forWho, process, faqs, extra = '', media = '' }) => {
   const s = services.find((x) => x.slug === slug);
   const guide = agencyGuides[slug];
-  const faq = faqBand([...faqs, ...(guide ? [{ q: 'How does this work white label for an agency?', a: `<p>Our guide explains what gets delivered, what your client sees and how the first month runs: <a href="${guide[0]}">${guide[1]}</a>.</p>` }] : []), freeOfferFaq], slug === 'wordpress-support' ? { aside: { icon: 'moon', title: 'Quick WordPress Support', text: 'We usually reply within minutes, and always within 12 hours, in English or Turkish, and you deal with one person from start to finish.' } } : {});
+  const faq = faqBand([...faqs, ...(guide ? [{ q: 'How does this work white label for an agency?', a: `<p>Our guide explains what gets delivered, what your client sees and how the first month runs: <a href="${guide[0]}">${guide[1]}</a>.</p>` }] : []), freeOfferFaq], { ...(slug === 'wordpress-support' ? { aside: { icon: 'moon', title: 'Quick WordPress Support', text: 'We usually reply within minutes, and always within 12 hours, in English or Turkish, and you deal with one person from start to finish.' } } : {}), ...(extra ? { tone: 'white' } : {}) });
   const plans = (pricing[slug] || []).map(byId);
   return {
     path: `/services/${slug}/`,
@@ -41,7 +41,7 @@ ${section({ tag: 'How It Works', title: 'Simple and [[Clear]]', body: steps(proc
 ${plans.length ? priceBand(plans, { title: 'Clear and Transparent [[Prices]]', intro: `<p><span class="cur-note">All prices are in US dollars, and your quote lists the exact amount before we start.</span> <a href="/prices/">All prices</a>${slug === 'websites' ? '. Working with businesses in Cork and across Ireland: see <a href="/web-design-cork/">web design in Cork</a>.' : ''}</p>` }) : ''}
 ${extra}
 ${faq.html}
-${section({ tag: 'Also From Us', title: '[[Services]] That Work Better Together', body: serviceCards(listedServices.filter((x) => x.slug !== slug)) })}
+${section({ tone: extra ? 'light' : 'white', tag: 'Also From Us', title: '[[Services]] That Work Better Together', body: serviceCards(listedServices.filter((x) => x.slug !== slug)) })}
 `,
   };
 };
