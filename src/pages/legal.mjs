@@ -114,6 +114,7 @@ ${splitHero({ tag: 'Legal', compact: true, title: '[[Cookie]] Policy', intro: '<
   <thead><tr><th>Name</th><th>Provider</th><th>Purpose</th><th>Duration</th></tr></thead>
   <tbody>
     <tr><td>_ga</td><td>Google Analytics</td><td>Tells visits apart with a random number to count visitors and sessions.</td><td>2 years</td></tr>
+    <tr><td>ag-touch</td><td>asparagents.com</td><td>Remembers the first page of your visit and the site or campaign you came from, so a message you send us shows where you found us (kept in the browser’s session storage; it reaches us only when you send a form or tap WhatsApp).</td><td>Until you close the tab</td></tr>
     <tr><td>_ga_&lt;id&gt;</td><td>Google Analytics</td><td>Stores and counts page views.</td><td>2 years</td></tr>
     <tr><td>_clck</td><td>Microsoft Clarity</td><td>Keeps the same random visitor ID across pages.</td><td>1 year</td></tr>
     <tr><td>_clsk</td><td>Microsoft Clarity</td><td>Joins the page views of one visit into one session.</td><td>1 day</td></tr>

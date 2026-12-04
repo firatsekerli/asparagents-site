@@ -8,6 +8,9 @@
 //   LEADS_TOKEN     secret, the same token as in that script's properties
 // With both set, every accepted submission also adds one row to the Leads tab (no name, email, phone or message),
 // so the asparagents Desk counts every form lead, also from visitors who declined cookies (Firat 27.11.2026).
+// CRM            Service Binding to the asparagents CRM Worker (entrypoint SiteLeads), production only. After the email
+//                to Firat is sent, the lead goes to the CRM with its source (page, first page of the visit, referrer,
+//                utm tags, ad click), counted once (Firat 04.12.2026). Without the binding nothing else changes.
 // Until RESEND_API_KEY is set the endpoint answers 503 and the page tells the visitor to email or WhatsApp instead.
 // Abuse protection: origin/size checks and spam filters below, plus a Cloudflare rate-limiting rule on
 // POST /api/form (Security > WAF > Rate limiting rules) that blocks an IP sending too many requests.
@@ -170,6 +173,32 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (typeof waitUntil === 'function') waitUntil(lead);
   else await lead;
   if (!res.ok) return json(502, { error: 'send_failed' });
+  if (env.CRM) {
+    const crm = Promise.resolve()
+      .then(() =>
+        env.CRM.recordForm({
+          brand: 'asparagents',
+          form,
+          page: clean(data.page, 300),
+          landing: clean(data.landing, 300),
+          referrer: clean(data.ref, 200),
+          utmSource: clean(data.utm_source, 100),
+          utmMedium: clean(data.utm_medium, 100),
+          utmCampaign: clean(data.utm_campaign, 150),
+          fromAd: data.from_ad === 'yes',
+          name: v.name,
+          email: hasEmail ? v.email : '',
+          phone: v.phone,
+          company: v.company,
+          need: [v.need, v.detail].filter(Boolean).join(', '),
+          message: v.message.slice(0, 1000),
+          voice: !voice.none,
+        }),
+      )
+      .catch(() => null);
+    if (typeof waitUntil === 'function') waitUntil(crm);
+    else await crm;
+  }
   return json(200, { ok: true });
 }
 
