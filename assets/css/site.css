@@ -772,14 +772,21 @@ ul { margin: 0 0 16px; }
 
 /* Free plugin pages (04.12.2026): feature lists read as plain text, the request form sits in the right column on
    every screen size after the text, and the example rules of Breakdance Form Send PDF. */
-.feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
-.feat-box { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 32px; box-shadow: var(--shadow); }
-.feat-box .card-title { margin: 18px 0 14px; }
-.feat-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.55; }
-.feat-box li { position: relative; padding-left: 22px; }
-.feat-box li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
-@media (max-width: 980px) { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .feat-grid { grid-template-columns: minmax(0, 1fr); } }
+.feat-rows { display: grid; gap: 0; }
+.feat-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; padding: 40px 0; border-top: 1px solid var(--line); }
+.feat-row:first-child { border-top: 0; padding-top: 8px; }
+.feat-row:last-child { padding-bottom: 0; }
+.feat-head .card-icon { margin-bottom: 0; }
+.feat-head .card-title { margin: 14px 0 8px; font-size: 22px; }
+.feat-head p { margin: 0; color: var(--muted); font-size: 16px; }
+.feat-items { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.feat-items > div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.tone-white .feat-items > div { background: var(--bg); border-color: transparent; }
+.feat-items > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.feat-items dt { font-weight: 700; color: var(--navy); font-size: 16px; margin-bottom: 4px; }
+.feat-items dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text); }
+@media (max-width: 900px) { .feat-row { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 32px 0; } }
+@media (max-width: 560px) { .feat-items { grid-template-columns: minmax(0, 1fr); } }
 .two.form-right .two-media { order: 2; }
 .rule-demo { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; box-shadow: var(--shadow); }
 .rule-demo-title { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
