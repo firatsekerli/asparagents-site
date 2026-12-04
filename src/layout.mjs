@@ -437,6 +437,9 @@ ${contact ? ctaBand() : ''}
     <nav class="footer-legal" aria-label="Legal">
       <a href="/privacy-policy/">Privacy Policy</a>
       <a href="/cookie-policy-eu/">Cookie Policy</a>
+      <a href="/terms-and-conditions/">Terms and Conditions</a>
+      <a href="/delivery-and-refund/">Delivery and Refund</a>
+      <a href="/distance-selling-contract/">Distance Selling Contract</a>
       <button type="button" class="linklike" data-consent-open>Cookie Settings</button>
       <a href="/web-design-cork/">Web Design Cork</a>
     </nav>
